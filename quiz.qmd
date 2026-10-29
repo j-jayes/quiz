@@ -1,0 +1,29 @@
+---
+title: "The Grandpas' Quiz"
+subtitle: "Jonas & Jonathan turn 60 · 31 October 2026"
+format:
+  spooky-quiz-revealjs:
+    embed-resources: false
+execute:
+  echo: false
+---
+
+```{r}
+#| include: false
+source("R/quiz.R")
+```
+
+## Welcome, ghouls 👻 {.round background-color="#FF6F08"}
+
+Five rounds · 50 questions · one team sheet
+
+Geography 🌍 · Music 🎵 · The Year in Pictures 🧩 · History & Sport 🏆 · Halloween 🎃
+
+```{r}
+#| output: asis
+deck()
+```
+
+## And the winner is... 🏆 {.round background-color="#FF6F08"}
+
+Happy 60th, Jonas & Jonathan 🎂

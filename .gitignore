@@ -1,0 +1,15 @@
+# API key for bananarama (Gemini). Never committed.
+.env
+
+# Rendered output and caches -- regenerate with `quarto render`
+/.quarto/
+*_files/
+quiz.html
+answer-sheet.pdf
+answer-sheet.typ
+**/*.quarto_ipynb
+.Rhistory
+Rplots.pdf
+
+# The Natural Earth download; R/maps.R only needs it to redraw the maps
+/data/

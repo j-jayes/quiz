@@ -1,0 +1,1117 @@
+# The whole quiz in one file. `use: true` marks the finals; flip it to swap a
+# question in or out. R/check.R asserts each round has exactly `count` in use.
+#
+# types: mc (options A-D; 2 options is fine), order (answer = letters first->last),
+#        song (title + artist, 2 points), rebus (picture tiles), open (write it down)
+# map:   R/maps.R draws assets/maps/<id>.png from it (silhouette / tradle / pins)
+# tiles: R/illustrate.R sends each `img` prompt to bananarama; `txt` and `op` are slide text
+# ts:    time-sensitive, re-check on the day
+
+rounds:
+
+# ---------------------------------------------------------------------------
+- id: geography
+  title: Geography
+  emoji: 🌍
+  blurb: Worldle, Tradle and other ways to get lost
+  count: 10
+  questions:
+  - id: g01
+    use: false
+    type: mc
+    q: Which country is this?
+    map: {silhouette: Chile, crop: [-76, -66, -56, -17]}
+    options: [Norway, Chile, Vietnam, Malawi]
+    answer: B
+    fact: Chile is about 4,300 km long but on average under 180 km wide.
+  - id: g02
+    use: false
+    type: mc
+    q: Which country is this?
+    map: {silhouette: Malawi}
+    options: [Togo, Eritrea, Malawi, Benin]
+    answer: C
+    fact: Lake Malawi takes up roughly a fifth of the country.
+  - id: g03
+    use: true
+    type: mc
+    q: Which country is this?
+    map: {silhouette: Croatia}
+    options: [Slovenia, Croatia, Montenegro, Bosnia & Herzegovina]
+    answer: B
+    fact: Croatia's croissant wraps around Bosnia, and it has over 1,000 islands.
+  - id: g04
+    use: false
+    type: mc
+    q: Which country is this?
+    map: {silhouette: Laos}
+    options: [Laos, Cambodia, Nepal, Myanmar]
+    answer: A
+    fact: Laos is the only landlocked country in Southeast Asia.
+  - id: g05
+    use: true
+    type: mc
+    q: Which country is this?
+    map: {silhouette: Lesotho}
+    options: [Eswatini, Rwanda, Burundi, Lesotho]
+    answer: D
+    fact: Lesotho has the highest "lowest point" of any country, about 1,400 m. All of it is above 1,000 m.
+  - id: g06
+    use: false
+    type: mc
+    q: Which country is this?
+    map: {silhouette: Madagascar}
+    options: [Sri Lanka, Taiwan, Madagascar, Cuba]
+    answer: C
+    fact: Madagascar is the world's fourth-largest island.
+  - id: g07
+    use: false
+    type: mc
+    q: Which country is this?
+    map: {silhouette: Norway, crop: [4, 32, 57, 72]}
+    options: [Sweden, Norway, Finland, Chile]
+    answer: B
+    fact: Counting fjords and islands, Norway's coastline is about 100,000 km.
+  - id: g08
+    use: true
+    type: mc
+    q: "Tradle: which country exports this?"
+    map: {tradle: [[Diamonds, 81], [Copper ore, 9], [Insulated wire, 2], [Everything else, 8]]}
+    options: [Namibia, Botswana, Angola, Zambia]
+    answer: B
+    fact: Botswana was one of the poorest countries on Earth at independence in 1966. Then came diamonds. (OEC 2023)
+  - id: g09
+    use: true
+    type: mc
+    q: "Tradle: which country exports this?"
+    map: {tradle: [[Copper ore, 26], [Refined copper, 18], [Lithium carbonate, 6], [Everything else, 50]]}
+    options: [Peru, Zambia, Australia, Chile]
+    answer: D
+    fact: Chile is the world's largest copper producer. (World Bank WITS 2023)
+  - id: g10
+    use: false
+    type: mc
+    q: "Tradle: which country exports this?"
+    map: {tradle: [[Gold, 19], [Cocoa beans, 16], [Rubber, 11], [Everything else, 54]]}
+    options: [Ghana, Côte d'Ivoire, Cameroon, Nigeria]
+    answer: B
+    fact: The world's biggest cocoa exporter, but in OEC's 2023 data gold just overtook cocoa.
+  - id: g11
+    use: false
+    type: mc
+    q: "Tradle: top exports are petroleum gas, crude oil, then fish. Which country?"
+    options: [Iceland, Norway, Qatar, Canada]
+    answer: B
+    fact: Norway's oil fund is the world's largest sovereign wealth fund.
+  - id: g12
+    use: false
+    type: order
+    q: Put these flags in order of adoption, oldest first.
+    options:
+    - "![](assets/flags/turkey.svg){height=70px} Turkey"
+    - "![](assets/flags/south-sudan.svg){height=70px} South Sudan"
+    - "![](assets/flags/denmark.svg){height=70px} Denmark"
+    - "![](assets/flags/uk.svg){height=70px} United Kingdom"
+    answer: C D A B
+    fact: Denmark (legend says 1219), UK 1801, Turkey 1844, South Sudan 2011.
+  - id: g13
+    use: true
+    type: order
+    q: Put these flags in order of adoption, oldest first.
+    options:
+    - "![](assets/flags/south-africa.svg){height=70px} South Africa"
+    - "![](assets/flags/canada.svg){height=70px} Canada"
+    - "![](assets/flags/rwanda.svg){height=70px} Rwanda"
+    - "![](assets/flags/usa.svg){height=70px} USA"
+    answer: D B A C
+    fact: USA's 50 stars 1960, Canada's maple leaf 1965, South Africa 1994, Rwanda 2001.
+  - id: g14
+    use: true
+    type: order
+    q: Put these capitals in order, furthest north first.
+    options: [Stockholm, Oslo, Helsinki, Tallinn]
+    answer: C B D A
+    fact: Helsinki 60.2°N, Oslo 59.9°, Tallinn 59.4°, Stockholm 59.3°. Stockholm is south of Tallinn!
+  - id: g15
+    use: false
+    type: mc
+    q: Which city is furthest south?
+    options: [Sydney, Cape Town, Buenos Aires, Santiago]
+    answer: C
+    fact: Buenos Aires 34.6°S, Cape Town 33.9°S, Sydney 33.9°S, Santiago 33.4°S.
+  - id: g16
+    use: false
+    type: mc
+    q: Which of these is further north than London?
+    options: [Calgary, Berlin, Kyiv, Vancouver]
+    answer: B
+    fact: Berlin is at 52.5°N. Calgary feels Arctic but is just south of London.
+  - id: g17
+    use: false
+    type: mc
+    q: Which city is furthest north?
+    options: [New York, Madrid, Rome, Beijing]
+    answer: C
+    fact: Rome is at 41.9°N. New York is roughly level with Madrid.
+  - id: g18
+    use: true
+    type: mc
+    q: Which city is furthest west?
+    options: [Gothenburg, Oslo, Copenhagen, Malmö]
+    answer: B
+    fact: Oslo is at 10.7°E, Gothenburg 12.0°E. Sweden's "west coast" isn't that west.
+  - id: g19
+    use: false
+    type: mc
+    q: Which city is furthest west?
+    options: [Los Angeles, San Diego, Las Vegas, Reno]
+    answer: D
+    fact: Reno, Nevada (119.8°W) is further west than Los Angeles (118.2°W).
+  - id: g20
+    use: false
+    type: order
+    q: Put these in order of area, largest first.
+    options: [Japan, Germany, South Africa, Sweden]
+    answer: C D A B
+    fact: Sweden (about 450,000 km²) is bigger than Japan (about 378,000 km²).
+  - id: g21
+    use: false
+    type: order
+    q: Put these in order of population, largest first.
+    options: [Nigeria, Russia, Brazil, Pakistan]
+    answer: D A C B
+    fact: Pakistan ~250M, Nigeria ~230M, Brazil ~212M, Russia ~144M (UN 2024).
+  - id: g22
+    use: false
+    type: mc
+    q: How many countries share a land border with South Africa?
+    options: ["4", "5", "6", "7"]
+    answer: C
+    fact: Namibia, Botswana, Zimbabwe, Mozambique, Eswatini and Lesotho.
+  - id: g23
+    use: false
+    type: mc
+    q: Which country borders the most other countries?
+    options: [Brazil, China, Germany, DR Congo]
+    answer: B
+    fact: China borders 14, tied with Russia. Brazil 10, Germany and DR Congo 9.
+  - id: g24
+    use: true
+    type: mc
+    q: Which of these is NOT landlocked?
+    options: [Bolivia, Paraguay, Eritrea, Ethiopia]
+    answer: C
+    fact: Ethiopia lost its coastline when Eritrea became independent in 1993.
+  - id: g25
+    use: false
+    type: mc
+    q: Which of these is NOT an island nation?
+    options: [Malta, Cyprus, Monaco, Iceland]
+    answer: C
+    fact: Monaco is smaller than Central Park.
+  - id: g26
+    use: false
+    type: mc
+    q: The Danube does NOT flow through which country?
+    options: [Austria, Czechia, Ukraine, Serbia]
+    answer: B
+    fact: Ten countries and four capitals - Vienna, Bratislava, Budapest and Belgrade.
+  - id: g27
+    use: true
+    type: mc
+    q: Which country spans the most time zones?
+    options: [Russia, USA, France, China]
+    answer: C
+    fact: France has 12 thanks to its overseas territories (13 with Antarctica). China, 5,000 km wide, uses one.
+  - id: g28
+    use: false
+    type: order
+    q: Put these capitals in order of altitude, highest first.
+    options: [Addis Ababa, Quito, Mexico City, Bogotá]
+    answer: B D A C
+    fact: Quito ~2,850 m, Bogotá ~2,640 m, Addis Ababa ~2,355 m, Mexico City ~2,240 m.
+  - id: g29
+    use: false
+    type: mc
+    q: What is Africa's smallest country by area?
+    options: [The Gambia, Seychelles, São Tomé & Príncipe, Eswatini]
+    answer: B
+    fact: Seychelles is about 455 km². The Gambia is the smallest on the mainland.
+  - id: g30
+    use: false
+    type: order
+    q: Put these official name changes in order, earliest first.
+    options: [Türkiye, Eswatini, North Macedonia, Czechia]
+    answer: D B C A
+    fact: Czechia 2016, Eswatini 2018, North Macedonia 2019, Türkiye 2022.
+  - id: g31
+    use: true
+    type: mc
+    q: Where is Kazakhstan?
+    map: {pins: [[53, 32], [67, 48], [103, 46], [95, 63]], region: [25, 140, 15, 75]}
+    options: ["", "", "", ""]
+    answer: B
+    fact: The world's largest landlocked country, and the ninth-largest overall.
+  - id: g32
+    use: false
+    type: mc
+    q: Where is Tristan da Cunha?
+    map: {pins: [[-5.7, -15.9], [-59, -51.7], [-12.3, -37.1], [3.4, -54.4]], region: [-80, 40, -60, 10]}
+    options: ["", "", "", ""]
+    answer: C
+    fact: The most remote inhabited island - about 250 people, 2,800 km from Cape Town.
+  - id: g33
+    use: false
+    type: mc
+    q: Where is Kiruna?
+    map: {pins: [[20.26, 63.8], [14.6, 63.2], [18.9, 69.6], [20.2, 67.85]], region: [4, 32, 54, 71]}
+    options: ["", "", "", ""]
+    answer: D
+    fact: The whole town is moving 3 km east because the iron mine is undermining it.
+  - id: g34
+    use: false
+    type: mc
+    q: Which country has the most islands?
+    options: [Indonesia, Sweden, Philippines, Norway]
+    answer: B
+    fact: About 267,570 (Statistics Sweden, 2013). Norway is second.
+  - id: g35
+    use: false
+    type: mc
+    q: Which of these is NOT one of South Africa's three capitals?
+    options: [Pretoria, Cape Town, Bloemfontein, Johannesburg]
+    answer: D
+    fact: Pretoria is executive, Cape Town legislative, Bloemfontein judicial.
+  - id: g36
+    use: false
+    type: mc
+    q: Which country's flag has an AK-47 on it?
+    options: [Angola, Mozambique, Zimbabwe, Eritrea]
+    answer: B
+    fact: Angola's has a machete and a cog wheel.
+  - id: g37
+    use: false
+    type: mc
+    q: What is the southernmost point of Africa?
+    options: [Cape of Good Hope, Cape Point, Cape Agulhas, Cape Town]
+    answer: C
+    fact: Cape Agulhas is also where the Atlantic and Indian Oceans officially meet.
+
+# ---------------------------------------------------------------------------
+- id: music
+  title: Music
+  emoji: 🎵
+  blurb: P3's 300 best songs of all time. Song title and artist, one point each.
+  count: 10
+  questions:
+  # female / female-fronted
+  - {id: m01, use: true,  type: song, cat: female, p300: 1,   title: Dancing On My Own, artist: Robyn, year: 2010, start: "0:08"}
+  - {id: m02, use: false, type: song, cat: female, p300: 10,  title: Running Up That Hill, artist: Kate Bush, year: 1985, start: "1:00"}
+  - {id: m03, use: false, type: song, cat: female, p300: 14,  title: Jolene, artist: Dolly Parton, year: 1973, start: "0:28"}
+  - {id: m04, use: false, type: song, cat: female, p300: 19,  title: Back To Black, artist: Amy Winehouse, year: 2006, start: "0:00"}
+  - {id: m05, use: false, type: song, cat: female, p300: 31,  title: Video Games, artist: Lana Del Rey, year: 2011, start: "0:10"}
+  - {id: m06, use: false, type: song, cat: female, p300: 35,  title: I Will Always Love You, artist: Whitney Houston, year: 1992, start: "0:05"}
+  - {id: m07, use: true,  type: song, cat: female, p300: 48,  title: Toxic, artist: Britney Spears, year: 2003, start: "0:00"}
+  - {id: m08, use: false, type: song, cat: female, p300: 63,  title: Fast Car, artist: Tracy Chapman, year: 1988, start: "0:00"}
+  - {id: m09, use: true,  type: song, cat: female, p300: 40,  title: Killing Me Softly, artist: Fugees, year: 1996, start: "1:05"}
+  - {id: m10, use: false, type: song, cat: female, p300: 45,  title: The Winner Takes It All, artist: ABBA, year: 1980, start: "0:00"}
+  - {id: m11, use: false, type: song, cat: female, p300: 6,   title: Like A Prayer, artist: Madonna, year: 1989, start: "0:30"}
+  - {id: m12, use: false, type: song, cat: female, p300: 5,   title: I Feel Love, artist: Donna Summer, year: 1977, start: "0:00"}
+  - {id: m13, use: true,  type: song, cat: female, p300: 91,  title: Satan i gatan, artist: Veronica Maggio, year: 2011, start: "0:00"}
+  - {id: m14, use: false, type: song, cat: female, p300: 284, title: "thank u, next", artist: Ariana Grande, year: 2018, start: "0:00"}
+  - {id: m15, use: true,  type: song, cat: female, p300: 28,  title: Wuthering Heights, artist: Kate Bush, year: 1978, start: "0:00"}
+  - {id: m16, use: false, type: song, cat: female, p300: 64,  title: Halo, artist: Beyoncé, year: 2008, start: "0:00"}
+  - {id: m17, use: false, type: song, cat: female, p300: 158, title: Someone Like You, artist: Adele, year: 2011, start: "0:00"}
+  - {id: m18, use: false, type: song, cat: female, p300: 213, title: Hips Don't Lie, artist: Shakira, year: 2006, start: "0:00"}
+  - {id: m19, use: false, type: song, cat: female, p300: 128, title: It Must Have Been Love, artist: Roxette, year: 1990, start: "0:20"}
+  - {id: m20, use: false, type: song, cat: female, p300: 24,  title: Paper Planes, artist: M.I.A., year: 2007, start: "0:15"}
+  - {id: m21, use: false, type: song, cat: female, p300: 41,  title: Heartbeats, artist: The Knife, year: 2002, start: "0:00"}
+  - {id: m22, use: false, type: song, cat: female, p300: 156, title: "Sweet Dreams (Are Made of This)", artist: Eurythmics, year: 1983, start: "0:00"}
+  - {id: m23, use: false, type: song, cat: female, p300: 287, title: Heart Of Glass, artist: Blondie, year: 1978, start: "0:00"}
+  - {id: m24, use: false, type: song, cat: female, p300: 210, title: Say My Name, artist: Destiny's Child, year: 1999, start: "0:00"}
+  - {id: m25, use: false, type: song, cat: female, p300: 214, title: Total Eclipse Of The Heart, artist: Bonnie Tyler, year: 1983, start: "0:00"}
+  # others
+  - {id: m31, use: false, type: song, cat: other, p300: 16,  title: Runaway, artist: Kanye West ft. Pusha T, year: 2010, start: "1:10"}
+  - {id: m32, use: true,  type: song, cat: other, p300: 198, title: Heartless, artist: Kanye West, year: 2008, start: "0:00"}
+  - {id: m33, use: false, type: song, cat: other, p300: 257, title: Ultralight Beam, artist: Kanye West, year: 2016, start: "0:00"}
+  - {id: m34, use: true,  type: song, cat: other, p300: 80,  title: Thriller, artist: Michael Jackson, year: 1982, start: "0:25"}
+  - {id: m35, use: false, type: song, cat: other, p300: 11,  title: Bohemian Rhapsody, artist: Queen, year: 1975, start: "2:40"}
+  - {id: m36, use: false, type: song, cat: other, p300: 36,  title: Smells Like Teen Spirit, artist: Nirvana, year: 1991, start: "0:00"}
+  - {id: m37, use: true,  type: song, cat: other, p300: 46,  title: Levels, artist: Avicii, year: 2011, start: "0:00"}
+  - {id: m38, use: false, type: song, cat: other, p300: 17,  title: One More Time, artist: Daft Punk, year: 2000, start: "0:00"}
+  - {id: m39, use: true,  type: song, cat: other, p300: 83,  title: Hey Ya!, artist: OutKast, year: 2003, start: "0:00"}
+  - {id: m40, use: false, type: song, cat: other, p300: 113, title: Lose Yourself, artist: Eminem, year: 2002, start: "0:00"}
+  - {id: m41, use: false, type: song, cat: other, p300: 208, title: Blinding Lights, artist: The Weeknd, year: 2019, start: "0:00"}
+  - {id: m42, use: true,  type: song, cat: other, p300: 51,  title: "747", artist: Kent, year: 1996, start: "0:00"}
+  - {id: m43, use: false, type: song, cat: other, p300: 86,  title: Crazy, artist: Gnarls Barkley, year: 2006, start: "0:00"}
+  - {id: m44, use: false, type: song, cat: other, p300: 66,  title: Sympathy For The Devil, artist: The Rolling Stones, year: 1968, start: "0:00"}
+  - {id: m45, use: false, type: song, cat: other, p300: 188, title: Feel Good Inc., artist: Gorillaz, year: 2005, start: "0:00"}
+  - {id: m46, use: false, type: song, cat: other, p300: 23,  title: Billie Jean, artist: Michael Jackson, year: 1982, start: "0:00"}
+  - {id: m47, use: false, type: song, cat: other, p300: 139, title: Seven Nation Army, artist: The White Stripes, year: 2003, start: "0:00"}
+  - {id: m48, use: false, type: song, cat: other, p300: 140, title: Take On Me, artist: a-ha, year: 1985, start: "0:00"}
+  - {id: m49, use: false, type: song, cat: other, p300: 238, title: Africa, artist: Toto, year: 1982, start: "0:00"}
+  - {id: m50, use: false, type: song, cat: other, p300: 199, title: Gårdakvarnar och skit, artist: Håkan Hellström, year: 2016, start: "0:00"}
+  - {id: m51, use: false, type: song, cat: other, p300: 255, title: Hurt, artist: Johnny Cash, year: 2002, start: "0:00"}
+
+# ---------------------------------------------------------------------------
+- id: rebus
+  pagebreak: true
+  title: The Year in Pictures
+  emoji: 🧩
+  blurb: Each rebus is a person, thing or event from the last twelve months. Say what you see.
+  count: 10
+  questions:
+  - id: r01
+    use: false
+    type: rebus
+    tiles:
+    - {img: wrong-cross, prompt: a big red cross mark like a wrong answer}
+    - {op: "+"}
+    - {img: ice-cube, prompt: a single ice cube}
+    - {txt: IA}
+    answer: Felicia - Melodifestivalen 2026 winner
+    fact: fel + is + ia, in Swedish. "My System" won in March.
+  - id: r02
+    use: true
+    type: rebus
+    tiles:
+    - {img: explosion, prompt: a comic-book explosion burst}
+    - {txt: A}
+    - {img: ringing-bell, prompt: a brass bell ringing}
+    - {txt: A}
+    answer: Bangaranga - Bulgaria's Eurovision winner
+    fact: bang + a + rang + a. Dara won Bulgaria's first ever Eurovision in Vienna, May 2026.
+  - id: r03
+    use: true
+    type: rebus
+    tiles:
+    - {img: thumbs-down, prompt: a hand giving a thumbs down}
+    - {op: "+"}
+    - {img: bunny, prompt: a cute rabbit}
+    - {op: "+"}
+    - {img: superhero, prompt: a caped superhero flying}
+    - {op: "+"}
+    - {img: bowl, prompt: an empty soup bowl}
+    answer: Bad Bunny's Super Bowl halftime show
+    fact: February 2026, the first halftime show performed almost entirely in Spanish.
+  - id: r04
+    use: true
+    type: rebus
+    ts: true
+    tiles:
+    - {img: tailor, prompt: a tailor with a tape measure round his neck pinning a suit on a dressmaker's dummy}
+    - {op: "+"}
+    - {img: swift-bird, prompt: a swift bird in flight}
+    - {op: "+"}
+    - {img: wedding-cake, prompt: a tiered wedding cake}
+    answer: Taylor Swift's wedding
+    fact: Tailor + swift + wedding. She and Travis Kelce reportedly married in July 2026.
+  - id: r05
+    use: true
+    type: rebus
+    tiles:
+    - {img: candle-wick, prompt: a candle with a big glowing wick}
+    - {txt: ED}
+    - {txt: "4"}
+    - {img: thumbs-up, prompt: a hand giving a thumbs up}
+    answer: "Wicked: For Good"
+    fact: Wick + ed + 4 + good. Part two opened in November 2025.
+  - id: r06
+    use: false
+    type: rebus
+    tiles:
+    - {img: upside-down, prompt: a little house turned upside down}
+    - {op: "+"}
+    - {img: finish-flag, prompt: a chequered finish flag}
+    answer: The Stranger Things finale
+    fact: The Upside Down ends. The final episode came out on New Year's Eve 2025.
+  - id: r07
+    use: false
+    type: rebus
+    tiles:
+    - {img: spider, prompt: a friendly spider}
+    - {img: man, prompt: a man waving}
+    - {op: "+"}
+    - {img: cattle-brand, prompt: a glowing branding iron}
+    - {op: "+"}
+    - {img: new-ribbon, prompt: "a shiny gift with a bow, brand new"}
+    - {op: "+"}
+    - {img: sunrise, prompt: a sun rising over hills}
+    answer: "Spider-Man: Brand New Day"
+    fact: Spider + man + brand + new + day. July 2026's record opening.
+  - id: r08
+    use: true
+    type: rebus
+    tiles:
+    - {txt: "1 3 5 7"}
+    - {op: "+"}
+    - {img: eye, prompt: a single wide-open eye}
+    - {op: "+"}
+    - {img: sea, prompt: rolling sea waves}
+    answer: The Odyssey
+    fact: Odd + eye + sea. Christopher Nolan's epic, July 2026.
+  - id: r09
+    use: false
+    type: rebus
+    tiles:
+    - {img: wedding-rings, prompt: two interlocking wedding rings}
+    - {txt: O}
+    - {op: "+"}
+    - {img: galaxy, prompt: a spiral galaxy}
+    answer: The Super Mario Galaxy Movie
+    fact: Marry + o + galaxy. April 2026, over a billion dollars.
+  - id: r10
+    use: false
+    type: rebus
+    tiles:
+    - {img: microphone, prompt: a vintage microphone}
+    - {op: "+"}
+    - {img: glove, prompt: a single sparkly white glove}
+    - {op: "+"}
+    - {img: moon-walk, prompt: a crescent moon with walking footprints}
+    answer: Michael (the biopic)
+    fact: Mic + glove + moonwalk. April 2026.
+  - id: r12
+    use: false
+    type: rebus
+    tiles:
+    - {img: angry-face, prompt: a furious red face with steam from the ears}
+    - {op: "+"}
+    - {img: worm-hook, prompt: a worm on a fishing hook}
+    answer: Rage bait - Oxford Word of the Year
+    fact: December 2025.
+  - id: r14
+    use: true
+    type: rebus
+    ts: true
+    tiles:
+    - {txt: S}
+    - {op: "+"}
+    - {img: pain, pick: 2, prompt: "a cartoon person with a bandaged head and a sore thumb, in pain"}
+    - {op: "+"}
+    - {img: trophy, prompt: "a golden trophy cup next to a round black-and-white soccer ball, not a rugby ball"}
+    answer: Spain win the World Cup
+    fact: S + pain. 1-0 against Argentina after extra time, 19 July 2026.
+  - id: r15
+    use: false
+    type: rebus
+    tiles:
+    - {img: scales, prompt: kitchen weighing scales}
+    - {op: "+"}
+    - {img: potter, prompt: a potter at a pottery wheel}
+    answer: Graham Potter takes Sweden to the World Cup
+    fact: Gram + potter. 3-2 against Poland in the March 2026 playoff.
+  - id: r16
+    use: true
+    type: rebus
+    tiles:
+    - {img: hazelnuts, prompt: a pile of hazelnuts}
+    - {op: "+"}
+    - {img: castle, prompt: a stone castle with towers}
+    - {op: "+"}
+    - {img: curling-stone, prompt: a curling stone on ice}
+    answer: Anna Hasselborg - Olympic curling gold
+    fact: Hassel (hazel) + borg (castle). Sweden beat Switzerland 6-5, February 2026.
+  - id: r18
+    use: true
+    type: rebus
+    tiles:
+    - {img: angry-face, prompt: a furious red face with steam from the ears}
+    - {op: "+"}
+    - {img: pointing, pick: 2, prompt: a hand pointing straight at the viewer}
+    - {op: "+"}
+    - {img: rowing-boat, prompt: a rowing boat with oars}
+    - {op: "+"}
+    - {img: handcuffs, prompt: a pair of handcuffs}
+    answer: Maduro captured by US forces
+    fact: Mad + you + row. 3 January 2026.
+  - id: r19
+    use: false
+    type: rebus
+    tiles:
+    - {img: green-paint, prompt: a splash of green paint}
+    - {op: "+"}
+    - {img: land, prompt: a small patch of land with a flag on it}
+    - {op: "+"}
+    - {img: shopping-cart, prompt: a shopping trolley}
+    answer: Trump wants to buy Greenland
+    fact: January 2026's tariff threats.
+  - id: r20
+    use: true
+    type: rebus
+    tiles:
+    - {img: palette, prompt: a painter's palette and brush}
+    - {op: "+"}
+    - {img: miss-target, pick: 2, prompt: an archery target with an arrow that has missed it}
+    - {txt: II}
+    - {op: "+"}
+    - {img: moon, prompt: the full moon}
+    answer: Artemis II flies round the Moon
+    fact: Art + miss + II. The first crew round the Moon since 1972, April 2026.
+  - id: r22
+    use: true
+    type: rebus
+    ts: true
+    tiles:
+    - {img: duck, prompt: a duck}
+    - {txt: ERS}
+    - {op: "+"}
+    - {img: boy, prompt: a small boy}
+    - {op: "+"}
+    - {img: ballot-box, prompt: a ballot box with a big red cross on it}
+    answer: Magdalena Andersson loses the PM vote
+    fact: And (duck in Swedish) + ers + son. The Riksdag voted her down on 15 October 2026.
+  - id: r24
+    use: false
+    type: rebus
+    tiles:
+    - {img: car, prompt: a little car}
+    - {op: "+"}
+    - {img: boy, prompt: a small boy}
+    - {op: "+"}
+    - {img: medal-book, prompt: a book with a gold medal on it}
+    answer: Anne Carson wins the Nobel Prize in Literature
+    fact: Car + son. October 2026.
+  - id: r25
+    use: false
+    type: rebus
+    tiles:
+    - {img: apple, prompt: a red apple}
+    - {op: "+"}
+    - {img: twins, prompt: "identical twins holding hands, the Gemini zodiac sign"}
+    answer: Siri will run on Google Gemini
+    fact: Apple + Gemini, January 2026.
+
+# ---------------------------------------------------------------------------
+- id: history-sport
+  pagebreak: true
+  title: History & Sport
+  emoji: 🏆
+  blurb: You don't need the exact year. Just the order.
+  count: 15
+  questions:
+  - id: h01
+    use: false
+    type: order
+    q: Put these in order of completion, oldest first.
+    options: [Empire State Building, Eiffel Tower, Big Ben, Turning Torso]
+    answer: C B A D
+    fact: Big Ben 1859, Eiffel 1889, Empire State 1931, Turning Torso 2005.
+  - id: h02
+    use: true
+    type: order
+    q: Put these bridges in order of opening, oldest first.
+    options: [Golden Gate, Øresund, Brooklyn, Sydney Harbour]
+    answer: C D A B
+    fact: Brooklyn 1883, Sydney Harbour 1932, Golden Gate 1937, Øresund 2000.
+  - id: h03
+    use: false
+    type: order
+    q: Put these companies in order of founding, oldest first.
+    options: [IKEA, Nando's, Nintendo, Ericsson]
+    answer: D C A B
+    fact: Ericsson 1876, Nintendo 1889 (playing cards), IKEA 1943, Nando's 1987 (Johannesburg).
+  - id: h04
+    use: true
+    type: order
+    q: Put these Swedish inventions in order, oldest first.
+    options: [Three-point seatbelt, The modern zip, Tetra Pak, Dynamite]
+    answer: D B C A
+    fact: Dynamite 1867, zip 1913, Tetra Pak 1952, seatbelt 1959. Volvo gave the seatbelt patent away free.
+  - id: h05
+    use: false
+    type: order
+    q: Put these in order of launch, oldest first.
+    options: [Spotify, Facebook, iPhone, YouTube]
+    answer: B D C A
+    fact: Facebook 2004, YouTube 2005, iPhone 2007, Spotify 2008.
+  - id: h06
+    use: false
+    type: order
+    q: Put these in order, oldest first.
+    options: [Fall of the Berlin Wall, Moon landing, Mandela released, Chernobyl]
+    answer: B D A C
+    fact: 1969, 1986, 1989, 1990.
+  - id: h07
+    use: true
+    type: order
+    q: Put these in order of when women got the national vote, earliest first.
+    options: [Finland, Switzerland, Sweden, New Zealand]
+    answer: D A C B
+    fact: New Zealand 1893, Finland 1906, Sweden 1919, Switzerland 1971.
+  - id: h08
+    use: false
+    type: order
+    q: Put these in order of joining NATO, earliest first.
+    options: [Sweden, Poland, Turkey, Spain]
+    answer: C D B A
+    fact: Turkey 1952, Spain 1982, Poland 1999, Sweden 2024.
+  - id: h09
+    use: false
+    type: order
+    q: Put these in order, oldest first.
+    options: [ABBA win Eurovision, The Vasa sinks, Sweden joins the EU, The first Nobel Prizes]
+    answer: B D A C
+    fact: 1628, 1901, 1974, 1995.
+  - id: h10
+    use: false
+    type: mc
+    q: Which came first?
+    options: [Teaching at Oxford University, The founding of the Aztec capital Tenochtitlan]
+    answer: A
+    fact: Oxford was teaching by about 1096. Tenochtitlan was founded in 1325.
+  - id: h11
+    use: true
+    type: mc
+    q: Did Cleopatra live closer in time to...
+    options: [The building of the Great Pyramid, The Moon landing]
+    answer: B
+    fact: About 2,000 years to the Moon landing, about 2,500 back to the Great Pyramid.
+  - id: h12
+    use: false
+    type: mc
+    q: Were woolly mammoths still alive when the Great Pyramid was built?
+    options: ["Yes", "No"]
+    answer: A
+    fact: The Wrangel Island mammoths lasted until about 2000 BC. The pyramid is about 2560 BC.
+  - id: h13
+    use: false
+    type: mc
+    q: Which came first?
+    options: [The fax machine, The American Civil War]
+    answer: A
+    fact: Alexander Bain's fax patent was 1843. The war started in 1861.
+  - id: h14
+    use: false
+    type: mc
+    q: Which came first?
+    options: [The lighter, The friction match]
+    answer: A
+    fact: Döbereiner's lamp 1823, Walker's match 1826.
+  - id: h15
+    use: false
+    type: mc
+    q: In which year did Sweden switch to driving on the right (Dagen H)?
+    options: ["1955", "1967", "1974", "1981"]
+    answer: B
+    fact: In a 1955 referendum 83% voted to stay on the left. They were overruled.
+  - id: h16
+    use: false
+    type: mc
+    q: When did Sweden last fight a war?
+    options: ["1814", "1864", "1905", "1940"]
+    answer: A
+    fact: Against Norway. The 1905 split was peaceful.
+  - id: h17
+    use: true
+    type: mc
+    q: Where was the world's first human heart transplant?
+    options: [Houston, London, Cape Town, Stockholm]
+    answer: C
+    fact: Groote Schuur Hospital, 3 December 1967, Christiaan Barnard.
+  - id: h18
+    use: true
+    type: mc
+    q: Where did the world first find out about the Chernobyl disaster?
+    options: [Forsmark nuclear plant in Sweden, A Finnish weather station, Soviet state TV, A NATO satellite]
+    answer: A
+    fact: Forsmark workers set off radiation alarms on 28 April 1986, which forced the USSR to admit it.
+  - id: h19
+    use: false
+    type: mc
+    q: Sweden's National Day, 6 June, marks...
+    options: [Gustav Vasa elected king, The end of the union with Norway, The first Riksdag, Midsummer]
+    answer: A
+    fact: 1523. It only became a public holiday in 2005.
+  - id: h20
+    use: false
+    type: mc
+    q: How many years was Nelson Mandela in prison?
+    options: ["18", "23", "27", "31"]
+    answer: C
+    fact: 18 of them on Robben Island, as prisoner 46664.
+  - id: h21
+    use: false
+    type: mc
+    q: Carl XVI Gustaf has been King of Sweden since...
+    options: ["1950", "1973", "1981", "1995"]
+    answer: B
+    fact: The longest reign in Swedish history.
+  - id: h22
+    use: true
+    type: mc
+    ts: true
+    q: Who won the 2026 World Cup?
+    options: [Argentina, France, Spain, England]
+    answer: C
+    fact: 1-0 against Argentina after extra time. Spain now hold the men's and women's World Cups.
+  - id: h23
+    use: false
+    type: mc
+    ts: true
+    q: Who scored the winner in the 2026 World Cup final?
+    options: [Lamine Yamal, Ferran Torres, Mikel Oyarzabal, Dani Olmo]
+    answer: B
+    fact: In the 106th minute.
+  - id: h24
+    use: false
+    type: mc
+    ts: true
+    q: Who won the 2026 World Cup Golden Boot?
+    options: [Erling Haaland, Harry Kane, Kylian Mbappé, Lionel Messi]
+    answer: C
+    fact: Ten goals, and now the World Cup's all-time top scorer.
+  - id: h25
+    use: true
+    type: mc
+    ts: true
+    q: What was the score in the 2026 World Cup third-place match, England v France?
+    options: [2-1, 3-3 (England on penalties), 6-4, 4-0]
+    answer: C
+    fact: Saka hat-trick, and Didier Deschamps' last game as France coach.
+  - id: h26
+    use: false
+    type: mc
+    ts: true
+    q: Who knocked Sweden out of the 2026 World Cup?
+    options: [Netherlands, Japan, France, Brazil]
+    answer: C
+    fact: 3-0 in the round of 32, Mbappé twice.
+  - id: h27
+    use: true
+    type: mc
+    ts: true
+    q: Sweden played two 5-1 group games at the 2026 World Cup. Who did they beat, and who beat them?
+    options: ["Beat Japan, lost to Tunisia", "Beat Tunisia, lost to Netherlands", "Beat Netherlands, lost to Japan", "Beat Tunisia, lost to Japan"]
+    answer: B
+    fact: Plus a 1-1 with Japan, and through as a best third-placed team.
+  - id: h28
+    use: true
+    type: mc
+    ts: true
+    q: Bafana Bafana reached the World Cup knockouts for the first time ever. Who knocked them out?
+    options: [Mexico, USA, Canada, Morocco]
+    answer: C
+    fact: 1-0 to Canada, a stoppage-time goal. Thapelo Maseko's winner against South Korea got them there.
+  - id: h29
+    use: false
+    type: mc
+    q: In 2026, which country became the first to host the men's World Cup three times?
+    options: [Mexico, Italy, Brazil, USA]
+    answer: A
+    fact: 1970, 1986 and 2026.
+  - id: h30
+    use: false
+    type: mc
+    ts: true
+    q: Who won the 2025-26 Premier League?
+    options: [Liverpool, Manchester City, Arsenal, Manchester United]
+    answer: C
+    fact: Arsenal's first title since the 2003-04 Invincibles.
+  - id: h31
+    use: false
+    type: mc
+    ts: true
+    q: Who is top of the Allsvenskan right now?
+    options: [Malmö FF, Hammarby, IK Sirius, Djurgården]
+    answer: C
+    fact: Uppsala's Sirius, chasing a first ever title. CHECK THE TABLE ON THE DAY.
+  - id: h32
+    use: false
+    type: mc
+    q: Who won the 2025 Allsvenskan?
+    options: [Malmö FF, Mjällby, Hammarby, IFK Göteborg]
+    answer: B
+    fact: The first title for the club from a little Blekinge fishing village.
+  - id: h33
+    use: true
+    type: order
+    q: Put these Swedish sporting moments in order, oldest first.
+    options: [Zlatan's bicycle kick against England, Björn Borg's first Wimbledon, Sweden in a home World Cup final, Peter Forsberg's Olympic shootout goal]
+    answer: C B D A
+    fact: 1958, 1976, 1994, 2012. In 1958 Sweden lost the final 5-2 to a 17-year-old Pelé's Brazil.
+  - id: h34
+    use: false
+    type: mc
+    q: How many goals did Zlatan score for Sweden?
+    options: ["42", "52", "62", "72"]
+    answer: C
+    fact: Four of them in one game against England in 2012.
+  - id: h35
+    use: false
+    type: mc
+    q: How many Women's World Cup bronze medals has Sweden won?
+    options: ["1", "2", "3", "4"]
+    answer: D
+    fact: 1991, 2011, 2019 and 2023.
+  - id: h36
+    use: false
+    type: mc
+    q: Who knocked Sweden out of the quarter-finals at Women's Euro 2025?
+    options: [Spain, Germany, England, Norway]
+    answer: C
+    fact: On penalties, after Sweden led 2-0. England went on to win it.
+  - id: h37
+    use: false
+    type: mc
+    ts: true
+    q: Sweden co-hosted the 2026 men's handball Euros. Who won?
+    options: [Sweden, Denmark, Germany, France]
+    answer: B
+    fact: Denmark beat Germany in the final.
+  - id: h38
+    use: true
+    type: mc
+    ts: true
+    q: Which country won its first ever medal at the 2026 Ice Hockey World Championship?
+    options: [Latvia, Norway, Denmark, Germany]
+    answer: B
+    fact: Bronze, 3-2 against Canada in overtime. Finland won gold.
+  - id: h39
+    use: false
+    type: mc
+    ts: true
+    q: Who won men's ice hockey gold at the 2026 Winter Olympics?
+    options: [Canada, Sweden, USA, Finland]
+    answer: C
+    fact: The first since the Miracle on Ice in 1980.
+  - id: h40
+    use: true
+    type: mc
+    q: How many Rugby World Cups have the Springboks won?
+    options: ["2", "3", "4", "5"]
+    answer: C
+    fact: 1995, 2007, 2019, 2023. They go for three in a row in Australia next year.
+  - id: h41
+    use: false
+    type: mc
+    q: What was the score in the 2023 Rugby World Cup final, South Africa v New Zealand?
+    options: [15-12, 12-11, 32-12, 9-8]
+    answer: B
+    fact: 15-12 was 1995, Joel Stransky's drop goal.
+  - id: h42
+    use: false
+    type: mc
+    q: Which team is NOT in the Springboks' 2027 Rugby World Cup pool?
+    options: [Italy, Georgia, Romania, Fiji]
+    answer: D
+    fact: 24 teams, and a new round of 16.
+  - id: h43
+    use: false
+    type: mc
+    q: Which country plays its first Rugby World Cup since 1991 in 2027?
+    options: [Namibia, Zimbabwe, Kenya, Ivory Coast]
+    answer: B
+    fact: They beat Namibia 30-28 to qualify.
+  - id: h44
+    use: true
+    type: mc
+    ts: true
+    q: The deciding Springboks v All Blacks Test of 2026 was played in which city?
+    options: [London, Baltimore, Las Vegas, Dubai]
+    answer: B
+    fact: South Africa won 43-28 and took the series 3-1. Their first ever meeting in the USA.
+  - id: h45
+    use: false
+    type: mc
+    ts: true
+    q: The Springboks won a July 2026 Nations Championship game 43-0. Against whom?
+    options: [England, Scotland, Wales, Italy]
+    answer: C
+    fact: In Durban.
+  - id: h46
+    use: false
+    type: mc
+    ts: true
+    q: Where is the first Nations Championship finals weekend, 27-29 November?
+    options: [Paris, Dublin, London, Cape Town]
+    answer: C
+    fact: There is no Rugby Championship in 2026.
+  - id: h47
+    use: false
+    type: mc
+    q: The Springboks clinched the 2025 Rugby Championship against Argentina where?
+    options: [Buenos Aires, Twickenham, Loftus Versfeld, Durban]
+    answer: B
+    fact: 29-27, in Argentina's "home" game.
+  - id: h48
+    use: true
+    type: mc
+    ts: true
+    q: Who are South Africa playing in a Test series right now?
+    options: [England, India, Australia, Bangladesh]
+    answer: C
+    fact: Third Test at Newlands, 27-31 October. 1-1 going in. CHECK THE RESULT ON THE DAY.
+  - id: h49
+    use: false
+    type: mc
+    q: South Africa won the 2025 World Test Championship final at which ground?
+    options: [The Oval, Lord's, Edgbaston, Newlands]
+    answer: B
+    fact: Markram 136. Their first major ICC trophy since 1998.
+
+# ---------------------------------------------------------------------------
+- id: halloween
+  title: Halloween
+  emoji: 🎃
+  blurb: The spooky stuff
+  count: 5
+  questions:
+  - id: w01
+    use: true
+    type: order
+    q: Put these horror films in order of release, oldest first.
+    options: [Halloween, Psycho, Scream, The Exorcist]
+    answer: B D A C
+    fact: Psycho 1960, The Exorcist 1973, Halloween 1978, Scream 1996 - the year we were born.
+  - id: w02
+    use: false
+    type: order
+    q: Put these films in order of release, oldest first.
+    options: [The Sixth Sense, Jaws, A Nightmare on Elm Street, Night of the Living Dead]
+    answer: D B C A
+    fact: 1968, 1975, 1984, 1999. Elm Street was Johnny Depp's first film.
+  - id: w03
+    use: false
+    type: order
+    q: Put these books in order of publication, oldest first.
+    options: [Dracula, Frankenstein, Dr Jekyll and Mr Hyde, The Fall of the House of Usher]
+    answer: B D C A
+    fact: 1818, 1839, 1886, 1897.
+  - id: w04
+    use: false
+    type: mc
+    q: How old was Mary Shelley when she started writing Frankenstein?
+    options: ["18", "24", "31", "40"]
+    answer: A
+    fact: It came out of a ghost-story contest at Lake Geneva in 1816.
+  - id: w05
+    use: false
+    type: mc
+    q: Halloween grew out of Samhain, a festival of which people?
+    options: [Norse, Gaelic, Roman, Saxon]
+    answer: B
+    fact: Samhain is still the Irish word for November.
+  - id: w06
+    use: true
+    type: mc
+    q: What were the first jack-o'-lanterns carved from?
+    options: [Pumpkins, Turnips, Apples, Gourds]
+    answer: B
+    fact: Irish and Scottish emigrants switched to pumpkins in America because they were easier to carve.
+  - id: w07
+    use: true
+    type: mc
+    q: When is Alla helgons dag?
+    options: [Always 1 November, The Saturday between 31 October and 6 November, The first Sunday in November, Always 31 October]
+    answer: B
+    fact: Which makes it today. Halloween and Alla helgons dag fall on the same day this year.
+  - id: w08
+    use: false
+    type: mc
+    q: Let the Right One In is set in which Stockholm suburb?
+    options: [Rinkeby, Blackeberg, Södermalm, Täby]
+    answer: B
+    fact: John Ajvide Lindqvist grew up there.
+  - id: w09
+    use: true
+    type: mc
+    q: Michael Myers' mask in Halloween (1978) was a cheap mask of whom, painted white?
+    options: [Captain Kirk, Elvis, Richard Nixon, Mr Spock]
+    answer: A
+    fact: A William Shatner mask, bought for about two dollars.
+  - id: w10
+    use: false
+    type: mc
+    q: '"Here''s Johnny!" comes from which film?'
+    options: [Psycho, The Shining, Carrie, Misery]
+    answer: B
+    fact: Jack Nicholson borrowed it from Johnny Carson's Tonight Show.
+  - id: w11
+    use: false
+    type: mc
+    q: Which was the first horror film nominated for the Best Picture Oscar?
+    options: [Psycho, Rosemary's Baby, The Exorcist, Jaws]
+    answer: C
+    fact: 1973.
+  - id: w12
+    use: false
+    type: mc
+    q: Bram Stoker visited Transylvania to research Dracula.
+    options: ["True", "False"]
+    answer: B
+    fact: He never went to Romania. Bran Castle sells itself as Dracula's castle anyway.
+  - id: w13
+    use: false
+    type: mc
+    ts: true
+    q: How heavy is the world's heaviest pumpkin?
+    options: [About 800 kg, "About 1,050 kg", "About 1,250 kg", "About 1,430 kg"]
+    answer: D
+    fact: 1,431.5 kg, Ron Wallace, Rhode Island, 10 October 2026.
+  - id: w14
+    use: true
+    type: order
+    q: Put these Halloween songs in order of release, oldest first.
+    options: [Ghostbusters, "Spooky, Scary Skeletons", Monster Mash, Thriller]
+    answer: C D A B
+    fact: Monster Mash 1962, Thriller 1982, Ghostbusters 1984, Spooky Scary Skeletons 1996.
+  - id: w15
+    use: false
+    type: mc
+    q: The Snickers bar is named after...
+    options: [A Mars family horse, A laugh, A dance craze, A Dutch town]
+    answer: A
+    fact: The Mars family's favourite horse.
+
+# ---------------------------------------------------------------------------
+- id: tiebreak
+  title: Tie-break
+  emoji: 💥
+  blurb: "Answer Smash: name the picture, answer the clue, smash them together."
+  tiebreak: true
+  questions:
+  - id: t01
+    use: true
+    type: rebus
+    tiles:
+    - {img: frankenstein, prompt: "Frankenstein's monster, friendly cartoon"}
+    clue: Author of The Grapes of Wrath
+    answer: Frankensteinbeck
+    fact: Frankenstein + Steinbeck.
+  - id: t02
+    use: true
+    type: rebus
+    tiles:
+    - {img: springbok, pick: 2, prompt: a springbok antelope leaping}
+    clue: The most widely used written form of Norwegian
+    answer: Springbokmål
+    fact: Springbok + Bokmål.
+  - id: t03
+    use: true
+    type: rebus
+    tiles:
+    - {img: jack-o-lantern, prompt: a carved jack-o'-lantern pumpkin}
+    clue: Capital of the DR Congo
+    answer: Pumpkinshasa
+    fact: Pumpkin + Kinshasa.
+  - id: t04
+    use: false
+    type: rebus
+    tiles:
+    - {img: dracula, prompt: a friendly cartoon vampire count with a cape}
+    clue: Pale beer named from the German for "storehouse"
+    answer: Draculager
+    fact: Dracula + lager.
+  - id: t05
+    use: true
+    type: open
+    q: "Closest wins: how many islands does Sweden have?"
+    answer: "267,570"
+    fact: Statistics Sweden, 2013.
+  - id: t06
+    use: true
+    type: open
+    q: "Closest wins: how tall is the Turning Torso, in metres?"
+    answer: "190"
+    fact: It twists 90 degrees from bottom to top.

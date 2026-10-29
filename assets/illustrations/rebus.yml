@@ -1,0 +1,75 @@
+defaults:
+  aspect-ratio: '1:1'
+  'n': 2
+  style: 'Flat cut-paper Halloween illustration of a single centred subject on a plain
+    cream (#FFF4E0) background. Bold simple shapes, thick outlines, friendly and slightly
+    spooky, like a party invitation. Palette limited to pumpkin orange #FF6F08, aubergine
+    #363039, purple #872FE0 and slime green #89E031, plus the subject''s natural colour
+    where it is needed to recognise it. The subject must be instantly recognisable
+    from across a room. No text, no letters and no numbers anywhere in the image.'
+output-dir: rebus
+images:
+- name: explosion
+  description: a comic-book explosion burst
+- name: ringing-bell
+  description: a brass bell ringing
+- name: thumbs-down
+  description: a hand giving a thumbs down
+- name: bunny
+  description: a cute rabbit
+- name: superhero
+  description: a caped superhero flying
+- name: bowl
+  description: an empty soup bowl
+- name: tailor
+  description: a tailor with a tape measure round his neck pinning a suit on a dressmaker's
+    dummy
+- name: swift-bird
+  description: a swift bird in flight
+- name: wedding-cake
+  description: a tiered wedding cake
+- name: candle-wick
+  description: a candle with a big glowing wick
+- name: thumbs-up
+  description: a hand giving a thumbs up
+- name: eye
+  description: a single wide-open eye
+- name: sea
+  description: rolling sea waves
+- name: pain
+  description: a cartoon person with a bandaged head and a sore thumb, in pain
+- name: trophy
+  description: a golden trophy cup next to a round black-and-white soccer ball, not
+    a rugby ball
+- name: hazelnuts
+  description: a pile of hazelnuts
+- name: castle
+  description: a stone castle with towers
+- name: curling-stone
+  description: a curling stone on ice
+- name: angry-face
+  description: a furious red face with steam from the ears
+- name: pointing
+  description: a hand pointing straight at the viewer
+- name: rowing-boat
+  description: a rowing boat with oars
+- name: handcuffs
+  description: a pair of handcuffs
+- name: palette
+  description: a painter's palette and brush
+- name: miss-target
+  description: an archery target with an arrow that has missed it
+- name: moon
+  description: the full moon
+- name: duck
+  description: a duck
+- name: boy
+  description: a small boy
+- name: ballot-box
+  description: a ballot box with a big red cross on it
+- name: frankenstein
+  description: Frankenstein's monster, friendly cartoon
+- name: springbok
+  description: a springbok antelope leaping
+- name: jack-o-lantern
+  description: a carved jack-o'-lantern pumpkin
