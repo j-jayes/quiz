@@ -2,7 +2,8 @@
 # question in or out. R/check.R asserts each round has exactly `count` in use.
 #
 # types: mc (options A-D; 2 options is fine), order (answer = letters first->last),
-#        song (title + artist, 2 points), rebus (picture tiles), open (write it down)
+#        song (title + artist, 2 points), rebus (picture tiles), open (write it down),
+#        match (lettered boxes of people with img + flag; teams name each box's prize)
 # map:   R/maps.R draws assets/maps/<id>.png from it (silhouette / tradle / pins)
 # tiles: R/illustrate.R sends each `img` prompt to bananarama; `txt` and `op` are slide text
 # ts:    time-sensitive, re-check on the day
@@ -55,7 +56,7 @@ rounds:
     map: {silhouette: Lesotho}
     options: [Eswatini, Rwanda, Burundi, Lesotho]
     answer: D
-    fact: Lesotho has the highest "lowest point" of any country, about 1,400 m. All of it is above 1,000 m.
+    fact: Its lowest point, about 1,400 m, is the highest low point of any country.
   - id: g06
     use: false
     type: mc
@@ -95,7 +96,7 @@ rounds:
     map: {tradle: [[Gold, 19], [Cocoa beans, 16], [Rubber, 11], [Everything else, 54]]}
     options: [Ghana, Côte d'Ivoire, Cameroon, Nigeria]
     answer: B
-    fact: The world's biggest cocoa exporter, but in OEC's 2023 data gold just overtook cocoa.
+    fact: The world's biggest cocoa exporter, yet gold tops its 2023 exports. (OEC 2023)
   - id: g11
     use: false
     type: mc
@@ -219,7 +220,7 @@ rounds:
   - id: g27
     use: true
     type: mc
-    q: Which country spans the most time zones?
+    q: Which country has the most time zones?
     options: [Russia, USA, France, China]
     answer: C
     fact: France has 12 thanks to its overseas territories (13 with Antarctica). China, 5,000 km wide, uses one.
@@ -240,10 +241,10 @@ rounds:
   - id: g30
     use: false
     type: order
-    q: Put these official name changes in order, earliest first.
+    q: Put these name changes in order, earliest first.
     options: [Türkiye, Eswatini, North Macedonia, Czechia]
     answer: D B C A
-    fact: Czechia 2016, Eswatini 2018, North Macedonia 2019, Türkiye 2022.
+    fact: Czechia 2016 (a short name - officially it is still the Czech Republic), Eswatini 2018, North Macedonia 2019, Türkiye 2022.
   - id: g31
     use: true
     type: mc
@@ -356,231 +357,310 @@ rounds:
 # ---------------------------------------------------------------------------
 - id: rebus
   pagebreak: true
-  title: The Year in Pictures
+  title: Say What You See
   emoji: 🧩
-  blurb: Each rebus is a person, thing or event from the last twelve months. Say what you see.
+  blurb: Each row of photos spells out a headline from the year, or a classic. Only the whole phrase scores.
   count: 10
   questions:
-  - id: r01
-    use: false
-    type: rebus
-    tiles:
-    - {img: wrong-cross, prompt: a big red cross mark like a wrong answer}
-    - {op: "+"}
-    - {img: ice-cube, prompt: a single ice cube}
-    - {txt: IA}
-    answer: Felicia - Melodifestivalen 2026 winner
-    fact: fel + is + ia, in Swedish. "My System" won in March.
-  - id: r02
-    use: true
-    type: rebus
-    tiles:
-    - {img: explosion, prompt: a comic-book explosion burst}
-    - {txt: A}
-    - {img: ringing-bell, prompt: a brass bell ringing}
-    - {txt: A}
-    answer: Bangaranga - Bulgaria's Eurovision winner
-    fact: bang + a + rang + a. Dara won Bulgaria's first ever Eurovision in Vienna, May 2026.
-  - id: r03
-    use: true
-    type: rebus
-    tiles:
-    - {img: thumbs-down, prompt: a hand giving a thumbs down}
-    - {op: "+"}
-    - {img: bunny, prompt: a cute rabbit}
-    - {op: "+"}
-    - {img: superhero, prompt: a caped superhero flying}
-    - {op: "+"}
-    - {img: bowl, prompt: an empty soup bowl}
-    answer: Bad Bunny's Super Bowl halftime show
-    fact: February 2026, the first halftime show performed almost entirely in Spanish.
-  - id: r04
+  - id: r31
     use: true
     type: rebus
     ts: true
-    tiles:
-    - {img: tailor, prompt: a tailor with a tape measure round his neck pinning a suit on a dressmaker's dummy}
-    - {op: "+"}
-    - {img: swift-bird, prompt: a swift bird in flight}
-    - {op: "+"}
-    - {img: wedding-cake, prompt: a tiered wedding cake}
-    answer: Taylor Swift's wedding
-    fact: Tailor + swift + wedding. She and Travis Kelce reportedly married in July 2026.
-  - id: r05
-    use: true
-    type: rebus
-    tiles:
-    - {img: candle-wick, prompt: a candle with a big glowing wick}
-    - {txt: ED}
-    - {txt: "4"}
-    - {img: thumbs-up, prompt: a hand giving a thumbs up}
-    answer: "Wicked: For Good"
-    fact: Wick + ed + 4 + good. Part two opened in November 2025.
-  - id: r06
-    use: false
-    type: rebus
-    tiles:
-    - {img: upside-down, prompt: a little house turned upside down}
-    - {op: "+"}
-    - {img: finish-flag, prompt: a chequered finish flag}
-    answer: The Stranger Things finale
-    fact: The Upside Down ends. The final episode came out on New Year's Eve 2025.
-  - id: r07
-    use: false
-    type: rebus
-    tiles:
-    - {img: spider, prompt: a friendly spider}
-    - {img: man, prompt: a man waving}
-    - {op: "+"}
-    - {img: cattle-brand, prompt: a glowing branding iron}
-    - {op: "+"}
-    - {img: new-ribbon, prompt: "a shiny gift with a bow, brand new"}
-    - {op: "+"}
-    - {img: sunrise, prompt: a sun rising over hills}
-    answer: "Spider-Man: Brand New Day"
-    fact: Spider + man + brand + new + day. July 2026's record opening.
-  - id: r08
-    use: true
-    type: rebus
-    tiles:
-    - {txt: "1 3 5 7"}
-    - {op: "+"}
-    - {img: eye, prompt: a single wide-open eye}
-    - {op: "+"}
-    - {img: sea, prompt: rolling sea waves}
-    answer: The Odyssey
-    fact: Odd + eye + sea. Christopher Nolan's epic, July 2026.
-  - id: r09
-    use: false
-    type: rebus
-    tiles:
-    - {img: wedding-rings, prompt: two interlocking wedding rings}
-    - {txt: O}
-    - {op: "+"}
-    - {img: galaxy, prompt: a spiral galaxy}
-    answer: The Super Mario Galaxy Movie
-    fact: Marry + o + galaxy. April 2026, over a billion dollars.
-  - id: r10
-    use: false
-    type: rebus
-    tiles:
-    - {img: microphone, prompt: a vintage microphone}
-    - {op: "+"}
-    - {img: glove, prompt: a single sparkly white glove}
-    - {op: "+"}
-    - {img: moon-walk, prompt: a crescent moon with walking footprints}
-    answer: Michael (the biopic)
-    fact: Mic + glove + moonwalk. April 2026.
-  - id: r12
-    use: false
-    type: rebus
-    tiles:
-    - {img: angry-face, prompt: a furious red face with steam from the ears}
-    - {op: "+"}
-    - {img: worm-hook, prompt: a worm on a fishing hook}
-    answer: Rage bait - Oxford Word of the Year
-    fact: December 2025.
-  - id: r14
+    tiles: [{photo: tailor}, {photo: swift-bird}, {photo: princess-mary}, {photo: trav}, {photo: ice}, {photo: kelsey-grammer}]
+    clue: A wedding from the year
+    answer: Taylor Swift marries Travis Kelce
+    fact: Tailor + swift + Mary + trav + is + Kelsey. Madison Square Garden, 3 July 2026.
+  - id: r32
     use: true
     type: rebus
     ts: true
-    tiles:
-    - {txt: S}
-    - {op: "+"}
-    - {img: pain, pick: 2, prompt: "a cartoon person with a bandaged head and a sore thumb, in pain"}
-    - {op: "+"}
-    - {img: trophy, prompt: "a golden trophy cup next to a round black-and-white soccer ball, not a rugby ball"}
+    tiles: [{photo: spa}, {photo: inn}, {photo: winnie-the-pooh}, {photo: globe}, {photo: cup}]
+    clue: A sporting story from the year
     answer: Spain win the World Cup
-    fact: S + pain. 1-0 against Argentina after extra time, 19 July 2026.
-  - id: r15
-    use: false
-    type: rebus
-    tiles:
-    - {img: scales, prompt: kitchen weighing scales}
-    - {op: "+"}
-    - {img: potter, prompt: a potter at a pottery wheel}
-    answer: Graham Potter takes Sweden to the World Cup
-    fact: Gram + potter. 3-2 against Poland in the March 2026 playoff.
-  - id: r16
+    fact: Spa + inn + Winnie the + world + cup. 1-0 against Argentina after extra time, 19 July 2026.
+  - id: r33
     use: true
     type: rebus
-    tiles:
-    - {img: hazelnuts, prompt: a pile of hazelnuts}
-    - {op: "+"}
-    - {img: castle, prompt: a stone castle with towers}
-    - {op: "+"}
-    - {img: curling-stone, prompt: a curling stone on ice}
-    answer: Anna Hasselborg - Olympic curling gold
-    fact: Hassel (hazel) + borg (castle). Sweden beat Switzerland 6-5, February 2026.
-  - id: r18
+    tiles: [{photo: mj-bad}, {photo: rabbit}, {photo: playstation}, {photo: superman}, {photo: bowl}]
+    clue: A music story from the year
+    answer: Bad Bunny plays the Super Bowl
+    fact: Bad + bunny + PlayStation + Superman + bowl. February 2026, almost entirely in Spanish.
+  - id: r34
     use: true
     type: rebus
-    tiles:
-    - {img: angry-face, prompt: a furious red face with steam from the ears}
-    - {op: "+"}
-    - {img: pointing, pick: 2, prompt: a hand pointing straight at the viewer}
-    - {op: "+"}
-    - {img: rowing-boat, prompt: a rowing boat with oars}
-    - {op: "+"}
-    - {img: handcuffs, prompt: a pair of handcuffs}
+    tiles: [{photo: mad-max}, {photo: ewe}, {photo: rowing}, {photo: cap}, {photo: chewing}, {photo: bee}, {photo: us-flag}, {photo: four}, {photo: sea}]
+    clue: A news story from the year
     answer: Maduro captured by US forces
-    fact: Mad + you + row. 3 January 2026.
-  - id: r19
-    use: false
-    type: rebus
-    tiles:
-    - {img: green-paint, prompt: a splash of green paint}
-    - {op: "+"}
-    - {img: land, prompt: a small patch of land with a flag on it}
-    - {op: "+"}
-    - {img: shopping-cart, prompt: a shopping trolley}
-    answer: Trump wants to buy Greenland
-    fact: January 2026's tariff threats.
-  - id: r20
+    fact: Mad + ewe + row + cap + chewed + bee + US + four + seas. 3 January 2026.
+  - id: r35
     use: true
     type: rebus
-    tiles:
-    - {img: palette, prompt: a painter's palette and brush}
-    - {op: "+"}
-    - {img: miss-target, pick: 2, prompt: an archery target with an arrow that has missed it}
-    - {txt: II}
-    - {op: "+"}
-    - {img: moon, prompt: the full moon}
+    tiles: [{photo: anna-frozen}, {photo: hazelnuts}, {photo: bjorn-borg}, {photo: olympic-rings}, {photo: curling-tongs}, {photo: gold-bars}]
+    clue: A Swedish sporting story from the year
+    answer: Anna Hasselborg wins Olympic curling gold
+    fact: Anna + hassel + Borg + Olympic + curling + gold. Sweden beat Switzerland 6-5, February 2026.
+  - id: r36
+    use: true
+    type: rebus
+    tiles: [{photo: spider}, {photo: mens-sign}, {photo: branding-iron}, {photo: gnu}, {photo: doris-day}]
+    clue: A film from the year
+    answer: "Spider-Man: Brand New Day"
+    fact: Spider + man + brand + gnu + Day. 31 July 2026, the biggest US opening weekend ever.
+  - id: r37
+    use: true
+    type: rebus
+    tiles: [{photo: doctor-strange}, {photo: er-logo}, {photo: thing-addams}, {photo: shark-fin}, {photo: muhammad-ali}]
+    clue: A TV story from the year
+    answer: The Stranger Things finale
+    fact: Strange + ER + Thing + fin + Ali. The last episode came out on New Year's Eve 2025.
+  - id: r38
+    use: true
+    type: rebus
+    tiles: [{photo: scales}, {photo: harry-potter}, {photo: taxis}, {photo: swede}, {photo: den}, {photo: tutu}, {photo: globe}, {photo: cup}]
+    clue: A Swedish football story from the year
+    answer: Graham Potter takes Sweden to the World Cup
+    fact: Gram + Potter + taxis + swede + den + tutu + world + cup. 3-2 against Poland in the March 2026 playoff.
+  - id: r39
+    use: true
+    type: rebus
+    tiles: [{photo: ewe}, {photo: can}, {photo: knot}, {photo: bee}, {photo: siri}, {photo: arse}]
+    clue: A Big Fat Quiz classic. A famous tennis outburst.
+    answer: You cannot be serious
+    fact: Ewe + can + knot + bee + Siri + arse. John McEnroe, Wimbledon 1981.
+  - id: r40
+    use: true
+    type: rebus
+    tiles: [{photo: mum-baby}, {photo: mia-skaringer}, {photo: ear}, {photo: eye}, {photo: green-light}, {photo: gin}]
+    clue: A Swedish classic. Sing it.
+    answer: Mamma Mia, here I go again
+    fact: Mum + Mia + ear + eye + go + a gin. ABBA, 1975.
+  - id: r41
+    use: false
+    type: rebus
+    tiles: [{photo: art-garfunkel}, {photo: miss-world}, {photo: tutu}, {photo: fly}, {photo: round-drinks}, {photo: moon}]
+    clue: A space story from the year
     answer: Artemis II flies round the Moon
-    fact: Art + miss + II. The first crew round the Moon since 1972, April 2026.
-  - id: r22
+    fact: Art + Miss + two + flies + round + Moon. The first crew round the Moon since 1972, April 2026.
+  - id: r42
+    use: false
+    type: rebus
+    tiles: [{photo: bull}, {photo: gary-lineker}, {photo: wind-turbine}, {photo: euro-coin}, {photo: eye-chart}]
+    clue: A music story from the year
+    answer: Bulgaria win Eurovision
+    fact: Bull + Gary + wind + euro + vision. Dara's Bangaranga in Vienna, May 2026, Bulgaria's first win.
+  - id: r43
+    use: false
+    type: rebus
+    tiles: [{photo: doormat}, {photo: damon-albarn}, {photo: inn}, {photo: odd-socks}, {photo: eye}, {photo: sea}]
+    clue: A film from the year
+    answer: Matt Damon in The Odyssey
+    fact: Mat + Damon + inn + odd + eye + sea. Christopher Nolan's epic, July 2026. Damon plays Odysseus.
+  - id: r44
+    use: false
+    type: rebus
+    tiles: [{photo: tom-hanks}, {photo: donkey}, {photo: chef}, {photo: green-light}, {photo: bust}]
+    clue: A Big Fat Quiz classic. A business story from 2019.
+    answer: Thomas Cook goes bust
+    fact: Tom + ass + cook + go + bust. Thomas Cook owned Ving, which carried on without it.
+  - id: r45
+    use: false
+    type: rebus
+    tiles: [{photo: steak}, {photo: ear}, {photo: bowling-strike}, {photo: t-rex}]
+    clue: A Big Fat Quiz classic. A story from history.
+    answer: Meteor strikes dinosaurs
+    fact: Meat + ear + strikes + dinosaurs. The Big Fat Quiz used a boxer for "strikes".
+
+# ---------------------------------------------------------------------------
+# groups: each one is boxed and lettered; the prizes are listed in A-Z order.
+- id: current
+  title: Current Events
+  emoji: 📰
+  blurb: Who won which Nobel Prize this year?
+  count: 1
+  questions:
+  - id: c01
     use: true
-    type: rebus
-    ts: true
-    tiles:
-    - {img: duck, prompt: a duck}
-    - {txt: ERS}
-    - {op: "+"}
-    - {img: boy, prompt: a small boy}
-    - {op: "+"}
-    - {img: ballot-box, prompt: a ballot box with a big red cross on it}
-    answer: Magdalena Andersson loses the PM vote
-    fact: And (duck in Swedish) + ers + son. The Riksdag voted her down on 15 October 2026.
-  - id: r24
+    type: match
+    q: "The 2026 Nobel Prizes: which prize did each box win? A point each."
+    points: 6
+    groups:
+    - prize: Medicine
+      people:
+      - {name: Karl Deisseroth, img: assets/nobel/deisseroth.jpg, flag: assets/flags/usa.svg}
+      - {name: Peter Hegemann, img: assets/nobel/hegemann.jpg, flag: assets/flags/germany.svg}
+      - {name: Georg Nagel, img: assets/nobel/nagel.jpg, flag: assets/flags/germany.svg}
+    - prize: Chemistry
+      people:
+      - {name: Henri B. Kagan, img: assets/nobel/kagan.jpg, flag: assets/flags/france.svg}
+      - {name: Kenso Soai, img: assets/nobel/soai.jpg, flag: assets/flags/japan.svg}
+    - prize: Peace
+      people:
+      - {name: Navi Pillay, img: assets/nobel/pillay.jpg, flag: assets/flags/south-africa.svg}
+    - prize: Physics
+      people:
+      - {name: Francis Halzen, img: assets/nobel/halzen.jpg, flag: assets/flags/belgium.svg}
+    - prize: Economics
+      people:
+      - {name: Robert E. Hall, img: assets/nobel/hall.jpg, flag: assets/flags/usa.svg}
+      - {name: Michael Woodford, img: assets/nobel/woodford.jpg, flag: assets/flags/usa.svg}
+    - prize: Literature
+      people:
+      - {name: Anne Carson, img: assets/nobel/carson.jpg, flag: assets/flags/canada.svg}
+    fact: Navi Pillay, from Durban, was the UN High Commissioner for Human Rights from 2008 to 2014.
+
+# ---------------------------------------------------------------------------
+- id: logos
+  pagebreak: true
+  title: Lost for Words
+  emoji: 🏷️
+  blurb: Famous logos with the words rubbed out. Write down the brand.
+  count: 10
+  questions:
+  - {id: l01, use: true, type: open, q: Which brand?, logo: pizza-hut, blank: ["//path[@fill='#000000']"], answer: Pizza Hut,
+     fact: The early restaurants really had that red roof.}
+  - {id: l02, use: true, type: open, q: Which brand?, logo: lays, blank: ["//path[@fill='#fff']", "//path[@fill='#fbf1e9']", "//path[@fill='url(#w)']", "//path[@fill='url(#z)']", "//path[@fill='url(#C)']"], answer: "Lay's (Walkers in the UK)",
+     fact: Same sun and banner in Britain, where the crisps are called Walkers.}
+  - {id: l03, use: true, type: open, q: Which brand?, logo: ford, blank: ["//path[@id='path8']"], answer: Ford,
+     fact: The blue oval has been on Ford cars since the 1920s.}
+  - {id: l04, use: true, type: open, q: Which brand?, logo: nandos, blank: ["//path[@id='Fill-1']"], answer: "Nando's",
+     fact: "The Barcelos rooster is Portuguese, but Nando's was founded in Johannesburg in 1987."}
+  - {id: l05, use: true, type: open, q: Which brand?, logo: telia, blank: ["//g[@id='Wordmark']"], answer: Telia,
+     fact: Telia was Televerket, the Swedish state phone company, until 1993.}
+  - {id: l06, use: true, type: open, q: Which brand?, logo: chupa-chups, blank: ["//path[@id='path20']"], answer: Chupa Chups,
+     fact: Salvador Dalí designed the daisy in 1969.}
+  - {id: l07, use: true, type: open, q: Which brand?, logo: natgeo, blank: ["//path[not(@fill)]"], answer: National Geographic,
+     fact: The yellow rectangle is the border of the magazine's cover.}
+  - {id: l08, use: true, type: open, q: Which brand?, logo: securitas, blank: ["//path"], answer: Securitas,
+     fact: "The three dots stand for its values: integrity, vigilance and helpfulness."}
+  - {id: l09, use: true, type: open, q: Which brand?, logo: ericsson, blank: ["(//*[@fill='#00285e'])[position()>3]"], answer: Ericsson,
+     fact: The three bars are a stylised E.}
+  - {id: l10, use: true, type: open, q: Which brand?, logo: klarna, blank: ["//path[@fill='#0B051D']"], answer: Klarna,
+     fact: Founded in Stockholm in 2005.}
+  - {id: l11, use: false, type: open, q: Which brand?, logo: ikea, blank: ["//path[@fill='#0058A3']"], answer: IKEA,
+     fact: "Ingvar Kamprad, Elmtaryd, Agunnaryd: his name, his farm and his village."}
+  - {id: l12, use: false, type: open, q: Which brand?, logo: burger-king, blank: ["//path[@fill='#D62300']"], answer: Burger King,
+     fact: The 2021 bun is a comeback of the 1969 to 1999 logo.}
+  - {id: l13, use: false, type: open, q: Which brand?, logo: pringles, blank: ["//path[@id='path6']"], answer: Pringles,
+     fact: "The man on the tube is called Julius Pringles."}
+  - {id: l14, use: false, type: open, q: Which brand?, logo: mastercard, answer: Mastercard,
+     fact: Mastercard dropped its name from the logo in 2019.}
+  - {id: l15, use: false, type: open, q: Which brand?, logo: dominos, answer: "Domino's",
+     fact: One dot for each of the first three shops. The plan was a dot for every new one.}
+  - {id: l16, use: false, type: open, q: Which brand?, logo: volvo, blank: ["(//g)[2]"], answer: Volvo,
+     fact: "Volvo is Latin for 'I roll'. The circle and arrow is the old symbol for iron."}
+  - {id: l17, use: false, type: open, q: Which brand?, logo: swedbank, blank: ["//g[@id='g785']"], answer: Swedbank,
+     fact: The oak comes from the old Sparbanken savings banks.}
+
+# ---------------------------------------------------------------------------
+# img: a picture under the prompt. cover: [left, top, width, height] boxes in %
+# of the picture, hidden on the answer slide. plot: shown under a question only.
+# points: when a question is worth more than 1.
+- id: screen
+  pagebreak: true
+  title: 2011 on Screen
+  emoji: 🎬
+  blurb: Movies and TV from 2011, the year we turned 15
+  count: 6
+  questions:
+  - id: s01
+    use: true
+    type: open
+    q: "💘 2011 romcoms: name the film and all six stars · 7 points"
+    img: assets/screen/crazy-stupid-love.jpg
+    cover: [[30, 41, 39, 23], [0, 76.5, 100, 8.5], [0, 84.5, 100, 8.7], [30, 96.5, 40, 3]]
+    points: 7
+    plot: >-
+      Cal's wife Emily asks for a divorce. Bar-room charmer Jacob takes him in hand (new clothes,
+      new lines), then falls for Hannah, who turns out to be Cal's daughter.
+    answer: Crazy, Stupid, Love.
+    fact: Steve Carell (Cal), Ryan Gosling (Jacob), Julianne Moore (Emily), Emma Stone (Hannah),
+      Marisa Tomei (Kate), Kevin Bacon (David)
+  - id: s02
+    use: true
+    type: open
+    q: "💘 2011 romcoms: name the film and both stars · 3 points"
+    img: assets/screen/friends-with-benefits.jpg
+    cover: [[3, 3.5, 43, 9], [64, 3.5, 26, 9], [46.5, 12.5, 6.5, 40.5], [46.5, 72, 6, 23], [0, 90.5, 100, 9.5]]
+    points: 3
+    plot: >-
+      Headhunter Jamie lures art director Dylan from LA to a job in New York. Both freshly dumped,
+      they agree to sleep together with no feelings involved. It does not go to plan.
+    answer: Friends with Benefits
+    fact: Justin Timberlake (Dylan), Mila Kunis (Jamie)
+  - id: s03
+    use: true
+    type: open
+    q: "💘 2011 romcoms: name the film and both stars · 3 points"
+    img: assets/screen/no-strings-attached.jpg
+    cover: [[15, 5.5, 27, 7], [62, 5.5, 23, 7], [14, 78.5, 72, 8], [10, 86.5, 80, 7.5], [35, 96, 30, 3]]
+    points: 3
+    plot: >-
+      Emma, a doctor, and Adam, a TV assistant whose dad is dating his ex, met at summer camp.
+      They agree to keep it purely physical. No dates, no feelings.
+    answer: No Strings Attached
+    fact: Natalie Portman (Emma), Ashton Kutcher (Adam)
+  - id: s04
+    use: true
+    type: open
+    q: "💘 2011 romcoms: name the film and both stars · 3 points"
+    img: assets/screen/just-go-with-it.jpg
+    cover: [[14, 14.5, 72, 4.5], [14, 19, 72, 8.5], [3, 90.5, 94, 9.5]]
+    points: 3
+    plot: >-
+      Plastic surgeon Danny pretends to be unhappily married to keep things casual. When he falls for
+      Palmer, he ropes in his assistant Katherine and her kids to play his soon-to-be-ex family in Hawaii.
+    answer: Just Go with It
+    fact: Adam Sandler (Danny), Jennifer Aniston (Katherine)
+  - id: s05
+    use: true
+    type: open
+    q: "New Girl started in 2011. Name the six characters: a point each, and two for the one who left after the pilot and came back."
+    img: assets/screen/new-girl.jpg
+    points: 7
+    answer: Jess · Nick · Schmidt · Winston · Cece · Coach (2)
+    fact: Coach (Damon Wayans Jr.) left after the pilot for Happy Endings, so Winston was written in. When Happy Endings was cancelled he came back in season 3.
+  - id: s06
+    use: true
+    type: mc
+    q: Which 2011 show became the most-streamed show in America in 2023, after it landed on Netflix?
+    options: [Game of Thrones, Black Mirror, Suits, Shameless]
+    answer: C
+    fact: Nielsen counted 57.7 billion minutes. All four premiered in 2011.
+  - id: s07
     use: false
-    type: rebus
-    tiles:
-    - {img: car, prompt: a little car}
-    - {op: "+"}
-    - {img: boy, prompt: a small boy}
-    - {op: "+"}
-    - {img: medal-book, prompt: a book with a gold medal on it}
-    answer: Anne Carson wins the Nobel Prize in Literature
-    fact: Car + son. October 2026.
-  - id: r25
+    type: mc
+    q: Which 2011 film won the Best Picture Oscar?
+    options: [Hugo, The Artist, Midnight in Paris, The Help]
+    answer: B
+    fact: The first silent film to win Best Picture since Wings, at the very first Oscars in 1929.
+  - id: s08
     use: false
-    type: rebus
-    tiles:
-    - {img: apple, prompt: a red apple}
-    - {op: "+"}
-    - {img: twins, prompt: "identical twins holding hands, the Gemini zodiac sign"}
-    answer: Siri will run on Google Gemini
-    fact: Apple + Gemini, January 2026.
+    type: mc
+    q: What was the highest-grossing film of 2011?
+    options: ["Transformers: Dark of the Moon", "Pirates of the Caribbean: On Stranger Tides", "Harry Potter and the Deathly Hallows – Part 2", "The Twilight Saga: Breaking Dawn – Part 1"]
+    answer: C
+    fact: About $1.34 billion worldwide. The last Potter film.
+  - id: s09
+    use: false
+    type: mc
+    q: "Ryan Gosling had three films out in 2011: Crazy, Stupid, Love., The Ides of March and..."
+    options: [Only God Forgives, Gangster Squad, The Place Beyond the Pines, Drive]
+    answer: D
+    fact: Pines premiered in late 2012. It, Gangster Squad and Only God Forgives all reached cinemas in 2013.
+  - id: s10
+    use: false
+    type: mc
+    q: Which series began in October 2011 with a haunted "Murder House" in Los Angeles?
+    options: [Penny Dreadful, American Horror Story, Grimm, The Walking Dead]
+    answer: B
+    fact: Each season tells a new story. Grimm started later the same month.
+  - id: s11
+    use: false
+    type: mc
+    q: Game of Thrones began in April 2011. Which main character loses his head in episode 9?
+    options: [Ned Stark, Robb Stark, Robert Baratheon, Viserys Targaryen]
+    answer: A
+    fact: Sean Bean, in "Baelor". Viserys got his crown of molten gold three episodes earlier.
 
 # ---------------------------------------------------------------------------
 - id: history-sport
@@ -617,7 +697,7 @@ rounds:
     q: Put these Swedish inventions in order, oldest first.
     options: [Three-point seatbelt, The modern zip, Tetra Pak, Dynamite]
     answer: D B C A
-    fact: Dynamite 1867, zip 1913, Tetra Pak 1952, seatbelt 1959. Volvo gave the seatbelt patent away free.
+    fact: Dynamite 1867, zip 1913 (Gideon Sundbäck, a Swede in the US), Tetra Pak 1952, seatbelt 1959. Volvo gave the seatbelt patent away free.
   - id: h05
     use: false
     type: order
@@ -635,10 +715,10 @@ rounds:
   - id: h07
     use: true
     type: order
-    q: Put these in order of when women got the national vote, earliest first.
+    q: Put these countries in order of when women won the vote in national elections, earliest first.
     options: [Finland, Switzerland, Sweden, New Zealand]
     answer: D A C B
-    fact: New Zealand 1893, Finland 1906, Sweden 1919, Switzerland 1971.
+    fact: New Zealand 1893, Finland 1906, Sweden 1919 (first used in 1921), Switzerland 1971.
   - id: h08
     use: false
     type: order
@@ -712,7 +792,7 @@ rounds:
   - id: h18
     use: true
     type: mc
-    q: Where did the world first find out about the Chernobyl disaster?
+    q: Where did the outside world first learn of the Chernobyl disaster?
     options: [Forsmark nuclear plant in Sweden, A Finnish weather station, Soviet state TV, A NATO satellite]
     answer: A
     fact: Forsmark workers set off radiation alarms on 28 April 1986, which forced the USSR to admit it.
@@ -789,10 +869,10 @@ rounds:
     use: true
     type: mc
     ts: true
-    q: Bafana Bafana reached the World Cup knockouts for the first time ever. Who knocked them out?
+    q: South Africa's football team reached the World Cup knockout stage for the first time. Who knocked them out?
     options: [Mexico, USA, Canada, Morocco]
     answer: C
-    fact: 1-0 to Canada, a stoppage-time goal. Thapelo Maseko's winner against South Korea got them there.
+    fact: 1-0 to Canada, Stephen Eustáquio in the 92nd minute. Thapelo Maseko's winner against South Korea got Bafana Bafana there.
   - id: h29
     use: false
     type: mc
@@ -858,7 +938,7 @@ rounds:
     q: Sweden co-hosted the 2026 men's handball Euros. Who won?
     options: [Sweden, Denmark, Germany, France]
     answer: B
-    fact: Denmark beat Germany in the final.
+    fact: Denmark beat Germany 34-27 in the final in Herning.
   - id: h38
     use: true
     type: mc
@@ -907,10 +987,10 @@ rounds:
     use: true
     type: mc
     ts: true
-    q: The deciding Springboks v All Blacks Test of 2026 was played in which city?
+    q: The fourth and final Springboks v All Blacks rugby Test of 2026 was played in which city?
     options: [London, Baltimore, Las Vegas, Dubai]
     answer: B
-    fact: South Africa won 43-28 and took the series 3-1. Their first ever meeting in the USA.
+    fact: South Africa won 43-28 to take the series 3-1, their first series win over New Zealand since 1976.
   - id: h45
     use: false
     type: mc
@@ -918,15 +998,15 @@ rounds:
     q: The Springboks won a July 2026 Nations Championship game 43-0. Against whom?
     options: [England, Scotland, Wales, Italy]
     answer: C
-    fact: In Durban.
+    fact: Kings Park, Durban, 18 July. Seven tries to none.
   - id: h46
     use: false
     type: mc
     ts: true
-    q: Where is the first Nations Championship finals weekend, 27-29 November?
+    q: Where is the first rugby Nations Championship finals weekend, 27-29 November?
     options: [Paris, Dublin, London, Cape Town]
     answer: C
-    fact: There is no Rugby Championship in 2026.
+    fact: At Twickenham. The Nations Championship replaces the Rugby Championship this year.
   - id: h47
     use: false
     type: mc
@@ -938,14 +1018,14 @@ rounds:
     use: true
     type: mc
     ts: true
-    q: Who are South Africa playing in a Test series right now?
+    q: Which country are the Proteas playing in a cricket Test series right now?
     options: [England, India, Australia, Bangladesh]
     answer: C
-    fact: Third Test at Newlands, 27-31 October. 1-1 going in. CHECK THE RESULT ON THE DAY.
+    fact: The deciding third Test is at Newlands, 27-31 October, with the series 1-1. CHECK THE RESULT ON THE DAY.
   - id: h49
     use: false
     type: mc
-    q: South Africa won the 2025 World Test Championship final at which ground?
+    q: South Africa won cricket's 2025 World Test Championship final at which ground?
     options: [The Oval, Lord's, Edgbaston, Newlands]
     answer: B
     fact: Markram 136. Their first major ICC trophy since 1998.
@@ -1033,7 +1113,7 @@ rounds:
     q: Which was the first horror film nominated for the Best Picture Oscar?
     options: [Psycho, Rosemary's Baby, The Exorcist, Jaws]
     answer: C
-    fact: 1973.
+    fact: Nominated at the 1974 Oscars. It lost to The Sting.
   - id: w12
     use: false
     type: mc

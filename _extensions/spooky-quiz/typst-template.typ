@@ -40,9 +40,12 @@
   blank(2.6em), [→], blank(2.6em), [→], blank(2.6em), [→], blank(2.6em),
   h(1.2em), text(size: 8pt, fill: ink.lighten(40%))[first → last]))
 // Taller than the other rows: rebus answers are whole phrases.
-#let open(n) = qrow(n, box(height: 2.2em, align(bottom, blank(100%))))
+#let open(n, lines: 1) = qrow(n, stack(..range(lines).map(_ => box(height: 2.2em, align(bottom, blank(100%))))))
 #let song(n) = qrow(n, grid(columns: (auto, 1fr, auto, 1fr), gutter: 0.5em, align: bottom,
   [Song], blank(100%), [Artist], blank(100%)))
+// A prize next to each box letter.
+#let match(n, k: 6) = qrow(n, grid(columns: (auto, 1fr) * 3, column-gutter: 0.5em, row-gutter: 0.8em, align: bottom,
+  ..("A", "B", "C", "D", "E", "F").slice(0, k).map(l => (letter(l), blank(100%))).flatten()))
 #let score(max) = align(right, text(size: 10pt)[Round score: #box(width: 3em, stroke: (bottom: 0.6pt + ink)) / #max])
 #let team-box() = block(width: 100%, inset: 10pt, radius: 8pt, stroke: 1.2pt + pumpkin,
   [Team name: #blank(70%)])

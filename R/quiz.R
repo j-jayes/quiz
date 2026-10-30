@@ -16,6 +16,10 @@ read_rounds <- function(path = "questions.yml", used_only = TRUE) {
 map_path <- function(q) if (!is.null(q$map)) sprintf("assets/maps/%s.png", q$id)
 # bananarama writes name-1.png, name-2.png; `pick: 2` on a tile chooses the other one.
 tile_path <- function(t) sprintf("assets/illustrations/rebus/%s-%s.png", t$img, t$pick %||% 1)
+# Real photos for Say What You See, square-cropped to 600px.
+photo_path <- function(t) sprintf("assets/rebus/%s.jpg", t$photo)
+# R/logos.R writes <logo>-blank.svg, the logo with its words removed.
+logo_path <- function(q, blank = TRUE) if (!is.null(q$logo)) sprintf("assets/logos/%s%s.svg", q$logo, if (blank) "-blank" else "")
 
 fence <- function(class, body) sprintf("::: {%s}\n%s\n:::", class, paste(body, collapse = "\n\n"))
 
@@ -31,16 +35,38 @@ options_md <- function(q, reveal) {
 
 rebus_md <- function(q) {
   tiles <- vapply(q$tiles, function(t) {
-    if (!is.null(t$img)) sprintf("![](%s)", tile_path(t))
+    if (!is.null(t$photo)) sprintf("![](%s){.photo}", photo_path(t))
+    else if (!is.null(t$img)) sprintf("![](%s)", tile_path(t))
     else if (!is.null(t$op)) fence(".op", sprintf("<span>%s</span>", t$op)) # a bare "+" is a list item
     else fence(".txt", t$txt)
   }, "")
   fence(".rebus", tiles)
 }
 
+# Each group of winners in a lettered box; the answer slide names the prize instead.
+match_md <- function(q, reveal) {
+  boxes <- vapply(seq_along(q$groups), function(i) {
+    g <- q$groups[[i]]
+    people <- vapply(g$people, function(p) {
+      fence(".person", c(sprintf("![](%s)", p$img), sprintf("![](%s){.flag} %s", p$flag, p$name)))
+    }, "")
+    label <- if (reveal) sprintf("%s · %s", LETTERS[i], g$prize) else LETTERS[i]
+    fence(".group", c(sprintf("[%s]{.glabel}", label), people))
+  }, "")
+  fence(".groups", boxes)
+}
+
+# WordArt boxes over the names on a poster; `cover` boxes are [left, top, width, height] in %.
+covers_md <- function(cover) {
+  if (length(cover)) paste(vapply(cover, function(b) {
+    sprintf('[?]{.cover style="left:%s%%;top:%s%%;width:%s%%;height:%s%%"}', b[[1]], b[[2]], b[[3]], b[[4]])
+  }, ""), collapse = " ")
+}
+
 answer_md <- function(q) {
   txt <- switch(q$type,
     mc = NULL, # the highlighted card is the answer
+    match = NULL, # the boxes are labelled
     order = paste(strsplit(q$answer, " ")[[1]], collapse = " → "),
     song = sprintf("%s · %s", q$title, q$artist),
     q$answer
@@ -54,7 +80,14 @@ question_md <- function(q, n, reveal) {
   body <- switch(q$type,
     song = fence(".song", "🎵"),
     rebus = c(rebus_md(q), if (!is.null(q$clue)) fence(".prompt", q$clue)),
-    open = fence(".prompt", q$q),
+    open = c(fence(".prompt", q$q),
+      # The answer slide shows the logo with its words back.
+      if (!is.null(q$logo)) fence(".qimg .logo", sprintf("![](%s)", logo_path(q, blank = !reveal))),
+      if (!is.null(q$img)) fence(".qimg .poster", c(sprintf("![](%s)", q$img), if (!reveal) covers_md(q$cover))),
+      if (!reveal && !is.null(q$plot)) fence(".fact", q$plot)),
+    match = c(fence(".prompt", q$q),
+      if (!reveal) fence(".prizes", paste(sort(vapply(q$groups, `[[`, "", "prize")), collapse = " · ")),
+      match_md(q, reveal)),
     c(fence(".prompt", q$q),
       if (!is.null(map_path(q))) fence(".qimg", sprintf("![](%s)", map_path(q))),
       options_md(q, reveal))
@@ -104,7 +137,9 @@ sheet_row <- function(q, n) {
     mc = sprintf("#mc(%d, k: %d)", n, length(q$options)),
     order = sprintf("#order(%d)", n),
     song = sprintf("#song(%d)", n),
-    sprintf("#open(%d)", n)
+    match = sprintf("#match(%d, k: %d)", n, length(q$groups)),
+    # Multi-point answers (a film and its stars) get a second line.
+    sprintf("#open(%d, lines: %d)", n, if (is.null(q$points)) 1 else 2)
   )
 }
 
@@ -119,7 +154,7 @@ sheet <- function(rounds = read_rounds()) {
       next
     }
     i <- i + 1
-    points <- sum(vapply(r$questions, function(q) if (q$type == "song") 2 else 1, 0))
+    points <- sum(vapply(r$questions, function(q) q$points %||% if (q$type == "song") 2 else 1, 0))
     out <- c(out,
       if (isTRUE(r$pagebreak)) typst("#pagebreak()"),
       sprintf("# Round %d · %s %s", i, r$title, r$emoji),
