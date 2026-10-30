@@ -17,7 +17,7 @@ source("R/quiz.R")
 
 Five rounds · 50 questions · one team sheet
 
-Geography 🌍 · Music 🎵 · The Year in Pictures 🧩 · History & Sport 🏆 · Halloween 🎃
+Geography 🌍 · Music 🎵 · Say What You See 🧩 · History & Sport 🏆 · Halloween 🎃
 
 ```{r}
 #| output: asis

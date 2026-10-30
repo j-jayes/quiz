@@ -40,6 +40,11 @@ rebus_md <- function(q) {
     else if (!is.null(t$op)) fence(".op", sprintf("<span>%s</span>", t$op)) # a bare "+" is a list item
     else fence(".txt", t$txt)
   }, "")
+  # Photo rows: up to six on a line, longer ones split evenly over two.
+  n <- length(tiles)
+  if (any(vapply(q$tiles, function(t) !is.null(t$photo), TRUE))) {
+    return(fence(sprintf('.rebus style="--cols:%d"', if (n <= 6) n else ceiling(n / 2)), tiles))
+  }
   fence(".rebus", tiles)
 }
 
