@@ -355,6 +355,164 @@ rounds:
   - {id: m51, use: false, type: song, cat: other, p300: 255, title: Hurt, artist: Johnny Cash, year: 2002, start: "0:00"}
 
 # ---------------------------------------------------------------------------
+# The alternative music round. To swap it in: `use: true` here, `use: false` on
+# the music round above. notes: what to play, in the speaker view (press S).
+# albums: iTunes collection ids, oldest first; R/albums.R draws assets/albums/<id>.png
+# and prints the `cover:` that hides the 2011 album.
+- id: music-2011
+  use: false
+  title: The Music of 2011
+  emoji: 🎵
+  blurb: Samples, album covers, emoji and lawsuits from the year we turned 15
+  count: 10
+  questions:
+  - id: y01
+    use: true
+    type: open
+    q: "🎵 A 2011 hit was built on this 1962 record. Name the 2011 song and who made it · 2 points"
+    points: 2
+    notes: "Play Etta James - Something's Got a Hold on Me (1962) from 0:00, past 'sometimes I get a good feeling'."
+    answer: Levels · Avicii (Good Feeling · Flo Rida also counts)
+    fact: Etta James, Something's Got a Hold on Me. Flo Rida's Good Feeling (also 2011) is built on Levels.
+  - id: y02
+    use: true
+    type: open
+    q: Ed Sheeran's first five albums. Name the one from 2011.
+    img: assets/albums/y02.png
+    cover: [[0, 0, 31.4, 39.7]]
+    albums: [{year: 2011, itunes: 448214084}, {year: 2014, itunes: 858518077}, {year: 2017, itunes: 1193700601},
+      {year: 2021, itunes: 1581087024}, {year: 2023, itunes: 1673798437}]
+    answer: + (Plus)
+    fact: Plus, multiply, divide, equals, subtract. The 2024 tour album is called +-=÷×.
+  - id: y03
+    use: true
+    type: mc
+    q: LMFAO's Redfoo and Sky Blu are family. How are they related?
+    options: [Brothers, Cousins, Uncle and nephew, Father and son]
+    answer: C
+    fact: Redfoo is a son of Motown founder Berry Gordy. Sky Blu is a grandson.
+  - id: y04
+    use: true
+    type: open
+    q: |-
+      Five 2011 hits in emoji. Name the songs · 5 points
+
+      1 · 🎳🌊<br>2 · 🦸🐟<br>3 · ⛽⬆️👟<br>4 · 🕺 like 👅<br>5 · 💲🏷️
+    points: 5
+    answer: Rolling in the Deep · Super Bass · Pumped Up Kicks · Moves Like Jagger · Price Tag
+    fact: Adele · Nicki Minaj · Foster the People · Maroon 5 ft. Christina Aguilera · Jessie J ft. B.o.B
+  - id: y05
+    use: true
+    type: open
+    q: Lady Gaga's studio albums. Name the one from 2011.
+    img: assets/albums/y05.png
+    cover: [[34.3, 0, 31.4, 39.7]]
+    albums: [{year: 2008, itunes: 1440818588}, {year: 2011, itunes: 1440824019}, {year: 2013, itunes: 1451767927},
+      {year: 2016, itunes: 1440889846}, {year: 2020, itunes: 1500951604}, {year: 2025, itunes: 1792666546}]
+    answer: Born This Way
+    fact: 1.1 million sold in its first US week, about 440,000 of them when Amazon sold it for 99 cents.
+  - id: y06
+    use: true
+    type: mc
+    q: Who sued Pitbull over a line in Give Me Everything?
+    options: [Paris Hilton, Lindsay Lohan, Kim Kardashian, Charlie Sheen]
+    answer: B
+    fact: "\"I got it locked up like Lindsay Lohan.\" Thrown out in 2013: a song is a work of art."
+  - id: y07
+    use: true
+    type: open
+    q: "🎵 A 2011 hit borrowed the tune of this 1989 hit. Name the 2011 song and who sang it · 2 points"
+    points: 2
+    notes: Play Kaoma - Lambada (1989) for 30 seconds from the first chorus.
+    answer: On the Floor · Jennifer Lopez (ft. Pitbull)
+    fact: Lambada was itself a cover of Llorando se fue, by the Bolivian band Los Kjarkas.
+  - id: y08
+    use: true
+    type: order
+    q: Billboard's four biggest songs of 2011. Put them in order, biggest first.
+    options: [Firework, Party Rock Anthem, E.T., Rolling in the Deep]
+    answer: D B A C
+    fact: Adele, LMFAO, then Katy Perry twice. Give Me Everything was fifth.
+  - id: y09
+    use: true
+    type: open
+    q: Kanye's albums up to 2013. Name the one from 2011 (he had help).
+    img: assets/albums/y09.png
+    cover: [[38.3, 51.9, 23.4, 39.7]]
+    albums: [{year: 2004, itunes: 1437467864}, {year: 2005, itunes: 1440763821}, {year: 2007, itunes: 1451901307},
+      {year: 2008, itunes: 1450527763}, {year: 2010, itunes: 1440742903}, {year: 2011, itunes: 1442227821},
+      {year: 2013, itunes: 1440873068}]
+    answer: Watch the Throne (with Jay-Z)
+    fact: The gold cover is by Riccardo Tisci, then the creative director of Givenchy.
+  - id: y10
+    use: true
+    type: mc
+    q: Eric Saade's Popular came third at Eurovision 2011, Sweden's best in 12 years. Who won?
+    options: [Ireland, Azerbaijan, Italy, Ukraine]
+    answer: B
+    fact: Ell & Nikki, Running Scared, in Düsseldorf. Italy were second; Ireland sent Jedward.
+  # spares
+  - id: y11
+    use: false
+    type: mc
+    q: Which 2011 YouTube star co-hosts the party in Katy Perry's Last Friday Night video?
+    options: [Rebecca Black, Justin Bieber, Psy, Antoine Dodson]
+    answer: A
+    fact: Her Friday was the year's most-mocked video. Kenny G plays the sax; Corey Feldman is Katy's dad.
+  - id: y12
+    use: false
+    type: mc
+    q: Who beat favourite Nicki Minaj to Best New Artist at the 2012 Grammys?
+    options: [Skrillex, Bon Iver, J. Cole, The Band Perry]
+    answer: B
+    fact: For their 2011 album Bon Iver, Bon Iver. Adele won all six of her Grammys the same night.
+  - id: y13
+    use: false
+    type: mc
+    q: Gotye of Somebody That I Used to Know is Australian. Where was he born?
+    options: [Belgium, New Zealand, The Netherlands, South Africa]
+    answer: A
+    fact: Bruges, 1980. Kimbra, who sings the other half, is the New Zealander.
+  - id: y14
+    use: false
+    type: mc
+    q: Amy Winehouse's last recording, made in March 2011, was a duet with whom?
+    options: [Mark Ronson, Paul Weller, Tony Bennett, Mos Def]
+    answer: C
+    fact: Body and Soul, at Abbey Road. It came out on what would have been her 28th birthday.
+  - id: y15
+    use: false
+    type: open
+    q: Coldplay's albums up to 2015. Name the one from 2011.
+    img: assets/albums/y15.png
+    cover: [[12.8, 51.9, 23.4, 39.7]]
+    albums: [{year: 2000, itunes: 1122782080}, {year: 2002, itunes: 1122775993}, {year: 2005, itunes: 1123076757},
+      {year: 2008, itunes: 1122773394}, {year: 2011, itunes: 726372830}, {year: 2014, itunes: 829909653},
+      {year: 2015, itunes: 1053933969}]
+    answer: Mylo Xyloto
+    fact: A concept album. Chris Martin called it a love story with a happy ending.
+  - id: y16
+    use: false
+    type: open
+    q: Beyoncé's albums up to 2016. Name the one from 2011.
+    img: assets/albums/y16.png
+    cover: [[0, 51.9, 31.4, 39.7]]
+    albums: [{year: 2003, itunes: 201274359}, {year: 2006, itunes: 296790269}, {year: 2008, itunes: 296016891},
+      {year: 2011, itunes: 626204707}, {year: 2013, itunes: 939783754}, {year: 2016, itunes: 1460432013}]
+    answer: "4"
+    fact: Her birthday is 4 September, Jay-Z's is 4 December, and they married on 4 April 2008.
+  - id: y17
+    use: false
+    type: open
+    q: Adele's albums. Name the one from 2011.
+    img: assets/albums/y17.png
+    cover: [[52.2, 0, 47.8, 39.7]]
+    albums: [{year: 2008, itunes: 270409624}, {year: 2011, itunes: 403037872}, {year: 2015, itunes: 1051332740},
+      {year: 2021, itunes: 1590035691}]
+    answer: "21"
+    fact: Her age when she made it. The world's best-selling album in 2011 and again in 2012.
+
+# ---------------------------------------------------------------------------
 - id: rebus
   pagebreak: true
   title: Say What You See

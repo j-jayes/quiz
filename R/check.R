@@ -42,9 +42,13 @@ for (r in rounds) {
   }
 }
 
-music <- Filter(function(r) r$id == "music", read_rounds())[[1]]$questions
-cats <- table(vapply(music, `[[`, "", "cat"))
-need(identical(as.integer(cats[c("female", "other")]), c(5L, 5L)), "music", "want 5 female and 5 other in use")
-need(any(grepl("Kanye", vapply(music, `[[`, "", "artist"))), "music", "no Kanye")
+need(!any(vapply(read_rounds(), function(r) isFALSE(r$use), NA)), "rounds", "a `use: false` round is in the deck")
+
+# Skipped when the P3 round is swapped out for its spare.
+for (r in Filter(function(r) r$id == "music", read_rounds())) {
+  cats <- table(vapply(r$questions, `[[`, "", "cat"))
+  need(identical(as.integer(cats[c("female", "other")]), c(5L, 5L)), "music", "want 5 female and 5 other in use")
+  need(any(grepl("Kanye", vapply(r$questions, `[[`, "", "artist"))), "music", "no Kanye")
+}
 
 cat("questions.yml OK:", paste(vapply(read_rounds(), function(r) sprintf("%s %d", r$id, length(r$questions)), ""), collapse = ", "), "\n")

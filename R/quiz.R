@@ -6,6 +6,8 @@
 read_rounds <- function(path = "questions.yml", used_only = TRUE) {
   rounds <- yaml::read_yaml(path)$rounds
   if (used_only) {
+    # A round with `use: false` is a spare, e.g. the alternative music round.
+    rounds <- Filter(function(r) !isFALSE(r$use), rounds)
     for (i in seq_along(rounds)) {
       rounds[[i]]$questions <- Filter(function(q) isTRUE(q$use), rounds[[i]]$questions)
     }
@@ -99,7 +101,7 @@ question_md <- function(q, n, reveal) {
   )
   notes <- if (q$type == "song") {
     fence(".notes", sprintf("%s - %s (%s). Start at %s.", q$title, q$artist, q$year, q$start))
-  }
+  } else if (!is.null(q$notes)) fence(".notes", q$notes)
   paste(c(
     sprintf("## {.q%s}", if (reveal) " .ans" else ""),
     fence(".qnum", paste(label, n)),
