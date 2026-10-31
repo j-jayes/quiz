@@ -1,0 +1,15 @@
+---
+title: "The Grandpas' Quiz: every question"
+subtitle: "Each slide is labelled with its id · IN = in the quiz now"
+format:
+  spooky-quiz-revealjs:
+    embed-resources: false
+execute:
+  echo: false
+---
+
+```{r}
+#| output: asis
+source("R/quiz.R")
+review()
+```

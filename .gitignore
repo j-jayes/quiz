@@ -5,6 +5,7 @@
 /.quarto/
 *_files/
 quiz.html
+review.html
 answer-sheet.pdf
 answer-sheet.typ
 **/*.quarto_ipynb

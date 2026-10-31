@@ -78,20 +78,24 @@ answer_md <- function(q) {
     song = sprintf("%s · %s", q$title, q$artist),
     q$answer
   )
-  fact <- if (q$type == "song") sprintf("P3's no. %s of all time · %s", q$p300, q$year) else q$fact
-  c(if (!is.null(txt)) fence(".answer", txt), if (!is.null(fact)) fence(".fact", fact))
+  c(if (!is.null(txt)) fence(".answer", txt), if (!is.null(q$fact)) fence(".fact", q$fact))
 }
 
 question_md <- function(q, n, reveal) {
   label <- if (q$type == "song") "Song" else "Question"
+  # On a question slide, clicking 🎵 plays the track from `start` (spotify.html).
+  play <- if (!reveal && !is.null(q$spotify)) {
+    sprintf('.song .player data-track="%s" data-start="%s"', q$spotify, q$start %||% "0:00")
+  }
   body <- switch(q$type,
-    song = fence(".song", "🎵"),
+    song = fence(play %||% ".song", "🎵"),
     rebus = c(rebus_md(q), if (!is.null(q$clue)) fence(".prompt", q$clue)),
     open = c(fence(".prompt", q$q),
       # The answer slide shows the logo with its words back.
       if (!is.null(q$logo)) fence(".qimg .logo", sprintf("![](%s)", logo_path(q, blank = !reveal))),
       if (!is.null(q$img)) fence(".qimg .poster", c(sprintf("![](%s)", q$img), if (!reveal) covers_md(q$cover))),
-      if (!reveal && !is.null(q$plot)) fence(".fact", q$plot)),
+      if (!reveal && !is.null(q$plot)) fence(".fact", q$plot),
+      if (!is.null(play)) fence(play, "🎵")),
     match = c(fence(".prompt", q$q),
       if (!reveal) fence(".prizes", paste(sort(vapply(q$groups, `[[`, "", "prize")), collapse = " · ")),
       match_md(q, reveal)),
@@ -139,14 +143,54 @@ deck <- function(rounds = read_rounds()) {
   cat(paste(out, collapse = "\n\n"), "\n")
 }
 
+# Every question in the bank, used or not, labelled with its id (review.qmd), for
+# picking what to cut. Each question slide is followed by its answer.
+review <- function(rounds = read_rounds(used_only = FALSE)) {
+  out <- character()
+  for (r in rounds) {
+    qs <- r$questions
+    used <- vapply(qs, function(q) isTRUE(q$use), NA)
+    tags <- sprintf("%s · %s", vapply(qs, `[[`, "", "id"), ifelse(used, "IN", "spare"))
+    out <- c(out,
+      round_slide(paste(r$title, r$emoji), sprintf("%d questions · %d in use%s", length(qs), sum(used),
+        if (isFALSE(r$use)) " · spare round" else "")),
+      rbind(mapply(question_md, qs, tags, MoreArgs = list(reveal = FALSE)),
+        mapply(question_md, qs, tags, MoreArgs = list(reveal = TRUE))))
+  }
+  cat(paste(out, collapse = "\n\n"), "\n")
+}
+
+# The picture clue printed in the booklet, as a Typst expression (NULL if none).
+sheet_pic <- function(q) {
+  str <- function(x) sprintf('"%s"', x)
+  if (q$type == "match") {
+    return(sprintf("[%s]", paste(vapply(seq_along(q$groups), function(i) {
+      people <- vapply(q$groups[[i]]$people, function(p) sprintf("person(%s, %s, %s)", str(p$img), str(p$name), str(p$flag)), "")
+      sprintf("#group(%s, %s)", str(LETTERS[i]), paste(people, collapse = ", "))
+    }, ""), collapse = " ")))
+  }
+  opts <- unlist(q$options)
+  flags <- regmatches(opts, regexpr("assets/[^)]+", opts))
+  if (length(flags)) {
+    return(sprintf("choices(%s)", paste(sprintf("(%s, %s)", str(flags), str(trimws(sub(".*[}]", "", opts)))), collapse = ", ")))
+  }
+  path <- map_path(q) %||% q$img
+  if (is.null(path)) return(NULL)
+  covers <- if (length(q$cover)) sprintf(", covers: (%s,)", paste(vapply(q$cover, function(b) sprintf("(%s)", paste(b, collapse = ", ")), ""), collapse = ", "))
+  sprintf("pic(%s%s, dark: %s)", str(path), covers %||% "", tolower(grepl("[.]png$", path)))
+}
+
 sheet_row <- function(q, n) {
+  p <- sheet_pic(q)
+  # Answers go beside a picture; flags and Nobel boxes are too wide, so they go under.
+  p <- if (is.null(p)) "" else paste0(", pic: ", p, if (startsWith(p, "pic(")) ", beside: true")
   switch(q$type,
-    mc = sprintf("#mc(%d, k: %d)", n, length(q$options)),
-    order = sprintf("#order(%d)", n),
-    song = sprintf("#song(%d)", n),
-    match = sprintf("#match(%d, k: %d)", n, length(q$groups)),
-    # Multi-point answers (a film and its stars) get a second line.
-    sprintf("#open(%d, lines: %d)", n, if (is.null(q$points)) 1 else 2)
+    mc = sprintf("#mc(%d, k: %d%s)", n, length(q$options), p),
+    order = sprintf("#order(%d%s)", n, p),
+    song = sprintf("#song(%d%s)", n, p),
+    match = sprintf("#match(%d, k: %d%s)", n, length(q$groups), p),
+    # Multi-point answers (a film and its stars) get a line a point, up to four.
+    sprintf("#open(%d, lines: %d%s)", n, min(q$points %||% 1, 4), p)
   )
 }
 

@@ -271,6 +271,9 @@ $presentation-h2-font-size: 2.2em;
   line-height: 1.1;
   animation: wobble 2.2s ease-in-out infinite;
 }
+// Click to play (spotify.html); it wobbles faster while the song plays.
+.reveal .player { cursor: pointer; }
+.reveal .player.playing { animation-duration: 0.5s; }
 @keyframes wobble {
   0%, 100% { transform: rotate(-8deg); }
   50% { transform: rotate(8deg); }

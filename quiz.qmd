@@ -15,15 +15,26 @@ source("R/quiz.R")
 
 ## Welcome, ghouls 👻 {.round background-color="#FF6F08"}
 
-Five rounds · 50 questions · one team sheet
+Four rounds · 40 questions · one team sheet
 
-Geography 🌍 · Music 🎵 · Say What You See 🧩 · History & Sport 🏆 · Halloween 🎃
+Geography 🌍 · Music 🎵 · Back to 2011 ⏪ · History & Sport 🏆
 
 ```{r}
 #| output: asis
-deck()
+rounds <- read_rounds()
+tiebreak <- vapply(rounds, function(r) isTRUE(r$tiebreak), NA)
+deck(rounds[!tiebreak])
 ```
 
 ## And the winner is... 🏆 {.round background-color="#FF6F08"}
 
 Happy 60th, Jonas & Jonathan 🎂
+
+## Appendix {.round background-color="#872FE0"}
+
+Only if it's a tie
+
+```{r}
+#| output: asis
+deck(rounds[tiebreak])
+```

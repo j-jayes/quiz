@@ -12,14 +12,21 @@ Rscript R/illustrate.R            # tie-break pictures via Gemini; only draws mi
 Rscript R/logos.R                 # logos round: assets/logos/<logo>.svg minus its `blank:` elements
 Rscript R/albums.R                # 2011 music round: album-cover grids from iTunes, prints each `cover:`
 quarto render quiz.qmd            # the deck -> quiz.html
-quarto render answer-sheet.qmd    # print 6 copies, double-sided -> answer-sheet.pdf
+quarto render answer-sheet.qmd    # A5 booklet with the picture clues -> answer-sheet.pdf
+quarto render review.qmd          # every question, used or not, each followed by its answer -> review.html
 ```
 
-- **Music:** the speaker view (press `S`) shows each song, artist and the clip start time.
-  Play from Spotify.
-- **The Music of 2011** is a spare music round (`use: false` on the round). To play it instead,
-  set `use: true` on it and `use: false` on `music`. Its sample questions say what to play in the
-  speaker view (`notes:`); its album questions hide the 2011 cover until the answer slide.
+- **Music:** click 🎵 on a song's slide to play it from `start`, click again to pause; changing slide
+  pauses it. It plays the `spotify:` track through a transparent Spotify embed, so nothing gives the
+  song away. Full tracks need the browser logged in to Spotify (otherwise 30-second previews), and
+  an internet connection. The speaker view (press `S`) shows each song, artist and start time.
+- **Rounds:** Geography, Music, Back to 2011 and History & Sport, ten questions each; the one tie-break
+  is in an appendix after the winner slide. Rounds with `use: false` (The Music of 2011, Say What
+  You See, Lost for Words, Halloween) are spare banks to swap from; they needn't be full.
+- **Answer sheet:** an A5 booklet, 8 pages. Print 6 copies with the print dialog's *Booklet*
+  setting (two A4 sheets each, double-sided, fold in half). Picture questions print their picture
+  (maps, flags, album covers, posters with the names hidden, the Nobel faces) next to the answer
+  lines; teams still read the questions off the screen.
 - **Say What You See:** `photo: <name>` tiles are real photos at `assets/rebus/<name>.jpg`, found via
   Bing Images and centre-cropped to 600x600 squares. Not licensed for publishing; fine for the party.
 - **Tie-break pictures:** two versions of each tile are drawn. `pick: 2` on a tile uses the other one.

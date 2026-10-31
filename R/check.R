@@ -32,7 +32,8 @@ for (r in rounds) {
   }
 
   used <- Filter(function(q) isTRUE(q$use), r$questions)
-  if (!isTRUE(r$tiebreak)) need(length(used) == r$count, r$id, sprintf("%d in use, want %d", length(used), r$count))
+  # A spare round (`use: false`) is a bank to swap from, so it needn't be full.
+  if (!isTRUE(r$tiebreak) && !isFALSE(r$use)) need(length(used) == r$count, r$id, sprintf("%d in use, want %d", length(used), r$count))
   for (q in used) {
     files <- c(map_path(q), logo_path(q), logo_path(q, blank = FALSE), q$img,
       unlist(lapply(q$tiles, function(t) if (!is.null(t$photo)) photo_path(t) else if (!is.null(t$img)) tile_path(t))),
@@ -44,7 +45,7 @@ for (r in rounds) {
 
 need(!any(vapply(read_rounds(), function(r) isFALSE(r$use), NA)), "rounds", "a `use: false` round is in the deck")
 
-# Skipped when the P3 round is swapped out for its spare.
+# Skipped when the song round is swapped out for its spare.
 for (r in Filter(function(r) r$id == "music", read_rounds())) {
   cats <- table(vapply(r$questions, `[[`, "", "cat"))
   need(identical(as.integer(cats[c("female", "other")]), c(5L, 5L)), "music", "want 5 female and 5 other in use")

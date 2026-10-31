@@ -21,7 +21,7 @@ contributes:
             <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&display=swap">
       # After-body, not inside a slide: reveal scales .slides with a transform,
       # which would pin position:fixed emoji to the slide instead of the screen.
-      include-after-body: emoji.html
+      include-after-body: [emoji.html, spotify.html]
     typst:
       papersize: a4
       font-paths: [fonts]
