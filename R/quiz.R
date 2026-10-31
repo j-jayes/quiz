@@ -160,8 +160,8 @@ review <- function(rounds = read_rounds(used_only = FALSE)) {
   cat(paste(out, collapse = "\n\n"), "\n")
 }
 
-# The picture clue printed in the booklet, as a Typst expression (NULL if none).
-sheet_pic <- function(q) {
+# A question's picture clue for the handouts, as a Typst expression (NULL if none).
+handout_pic <- function(q) {
   str <- function(x) sprintf('"%s"', x)
   if (q$type == "match") {
     return(sprintf("[%s]", paste(vapply(seq_along(q$groups), function(i) {
@@ -181,16 +181,13 @@ sheet_pic <- function(q) {
 }
 
 sheet_row <- function(q, n) {
-  p <- sheet_pic(q)
-  # Answers go beside a picture; flags and Nobel boxes are too wide, so they go under.
-  p <- if (is.null(p)) "" else paste0(", pic: ", p, if (startsWith(p, "pic(")) ", beside: true")
   switch(q$type,
-    mc = sprintf("#mc(%d, k: %d%s)", n, length(q$options), p),
-    order = sprintf("#order(%d%s)", n, p),
-    song = sprintf("#song(%d%s)", n, p),
-    match = sprintf("#match(%d, k: %d%s)", n, length(q$groups), p),
-    # Multi-point answers (a film and its stars) get a line a point, up to four.
-    sprintf("#open(%d, lines: %d%s)", n, min(q$points %||% 1, 4), p)
+    mc = sprintf("#mc(%d, k: %d)", n, length(q$options)),
+    order = sprintf("#order(%d)", n),
+    song = sprintf("#song(%d)", n),
+    match = sprintf("#match(%d, k: %d)", n, length(q$groups)),
+    # Multi-point answers (a film and its stars) get a second line.
+    sprintf("#open(%d, lines: %d)", n, if (is.null(q$points)) 1 else 2)
   )
 }
 
@@ -211,6 +208,25 @@ sheet <- function(rounds = read_rounds()) {
       sprintf("# Round %d · %s %s", i, r$title, r$emoji),
       typst(c(rows, sprintf("#score(%d)", points)))
     )
+  }
+  cat(paste(out, collapse = "\n\n"), "\n")
+}
+
+# One page of picture clues per round that has any (handouts.qmd), handed out with the round.
+# A `new_sheet: true` round starts a new sheet; the others print on the back of the last one.
+handouts <- function(rounds = read_rounds()) {
+  typst <- function(x) paste0("```{=typst}\n", x, "\n```")
+  out <- character()
+  i <- 0
+  for (r in Filter(function(r) !isTRUE(r$tiebreak), rounds)) {
+    i <- i + 1
+    pics <- lapply(r$questions, handout_pic)
+    n <- which(!vapply(pics, is.null, NA))
+    if (!length(n)) next
+    out <- c(out,
+      if (length(out)) typst(sprintf("#pagebreak(%s)", if (isTRUE(r$new_sheet)) 'to: "odd"' else "")),
+      sprintf("# Round %d · %s %s", i, r$title, r$emoji),
+      typst(sprintf("#handout(%s)", paste(sprintf("(%d, %s)", n, unlist(pics[n])), collapse = ", "))))
   }
   cat(paste(out, collapse = "\n\n"), "\n")
 }

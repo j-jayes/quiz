@@ -14,3 +14,4 @@ Rplots.pdf
 
 # The Natural Earth download; R/maps.R only needs it to redraw the maps
 /data/
+handouts.pdf

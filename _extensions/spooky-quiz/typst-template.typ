@@ -33,19 +33,18 @@
 #let qn(n) = box(width: 2.4em, text(font: "Creepster", size: 13pt, fill: pumpkin)[#n])
 #let letter(l) = box(width: 1.7em, height: 1.7em, radius: 50%, stroke: 0.8pt + ink,
   align(center + horizon, l))
-// `pic`: the question's picture clue, printed above the answer, or `beside` it.
-#let qrow(n, body, pic: none, beside: false) = block(below: 0.8em, breakable: false, grid(columns: (2.4em, 1fr),
-  align: if pic == none { horizon + left } else { top + left }, qn(n),
-  if pic == none { body }
-  else if beside { grid(columns: (auto, 1fr), column-gutter: 0.8em, align: bottom, pic, body) }
-  else { stack(spacing: 0.5em, pic, body) }))
+#let qrow(n, body) = block(below: 0.6em, grid(columns: (2.4em, 1fr), align: horizon + left, qn(n), body))
 
-// A picture, landscape 3.8cm or portrait 5cm tall. `covers` ([left, top, width, height] in %)
-// hide names as on the slides; `dark` backs pictures drawn in light ink for the slides.
-#let pic(path, covers: (), dark: false) = context {
+// Picture handouts (handouts.qmd): each round's picture clues, numbered, two to a row
+// (a lone one, like the Nobel boxes, gets the whole width).
+#let handout(..cells) = grid(columns: if cells.pos().len() == 1 { 1 } else { (1fr, 1fr) }, column-gutter: 0.5cm, row-gutter: 0.5cm,
+  ..cells.pos().map(((n, p)) => grid(columns: (2.4em, 1fr), align: top + left, qn(n), p)))
+// A picture scaled to fit w x h. `covers` ([left, top, width, height] in %) hide names
+// as on the slides; `dark` backs pictures drawn in light ink for the slides.
+#let pic(path, covers: (), dark: false, w: 7.4cm, h: 4.8cm) = context {
   let s = measure(image(path))
-  let h = if s.height > s.width { 5cm } else { 3.8cm }
-  let w = h * (s.width / s.height)
+  let k = calc.min(w / s.width, h / s.height)
+  let (w, h) = (s.width * k, s.height * k)
   box(fill: if dark { ink } else { none }, inset: if dark { 5pt } else { 0pt }, radius: 5pt, box(width: w, height: h, {
     image(path, width: w, height: h)
     for c in covers {
@@ -55,26 +54,26 @@
     }
   }))
 }
-// Options that are pictures (flags), lettered.
-#let choices(..opts) = stack(dir: ltr, spacing: 1em, ..opts.pos().enumerate().map(((i, o)) =>
-  stack(spacing: 4pt, letter("ABCD".at(i)), image(o.at(0), height: 1.1cm), text(size: 7pt, o.at(1)))))
+// Options that are pictures (flags), lettered, two to a row.
+#let choices(..opts) = grid(columns: 2, column-gutter: 1em, row-gutter: 0.8em, ..opts.pos().enumerate().map(((i, o)) =>
+  stack(spacing: 4pt, letter("ABCD".at(i)), image(o.at(0), height: 1.7cm), text(size: 8pt, o.at(1)))))
 // Matching: each group of people in a lettered box.
-#let person(img, name, flag) = box(width: 1.5cm, stack(spacing: 3pt,
-  image(img, width: 1.5cm, height: 1.8cm, fit: "cover"),
-  text(size: 6.5pt)[#box(image(flag, height: 0.8em)) #name]))
-#let group(l, ..people) = box(stroke: 0.8pt + ink, radius: 5pt, inset: 4pt,
-  stack(spacing: 4pt, letter(l), stack(dir: ltr, spacing: 4pt, ..people.pos())))
+#let person(img, name, flag) = box(width: 3cm, stack(spacing: 4pt,
+  image(img, width: 3cm, height: 3.8cm, fit: "cover"),
+  text(size: 9pt)[#box(image(flag, height: 0.8em)) #name]))
+#let group(l, ..people) = box(stroke: 1pt + ink, radius: 6pt, inset: 6pt,
+  stack(spacing: 6pt, letter(l), stack(dir: ltr, spacing: 6pt, ..people.pos())))
 
-#let mc(n, k: 4, ..opts) = qrow(n, ..opts, stack(dir: ltr, spacing: 1.4em, ..("A", "B", "C", "D").slice(0, k).map(letter)))
-#let order(n, ..opts) = qrow(n, ..opts, stack(dir: ltr, spacing: 0.4em,
+#let mc(n, k: 4) = qrow(n, stack(dir: ltr, spacing: 1.4em, ..("A", "B", "C", "D").slice(0, k).map(letter)))
+#let order(n) = qrow(n, stack(dir: ltr, spacing: 0.4em,
   blank(2.6em), [→], blank(2.6em), [→], blank(2.6em), [→], blank(2.6em),
   h(1.2em), text(size: 8pt, fill: ink.lighten(40%))[first → last]))
 // Taller than the other rows: rebus answers are whole phrases.
-#let open(n, lines: 1, ..opts) = qrow(n, ..opts, stack(..range(lines).map(_ => box(height: 2.2em, align(bottom, blank(100%))))))
-#let song(n, ..opts) = qrow(n, ..opts, grid(columns: (auto, 1fr, auto, 1fr), gutter: 0.5em, align: bottom,
+#let open(n, lines: 1) = qrow(n, stack(..range(lines).map(_ => box(height: 2.2em, align(bottom, blank(100%))))))
+#let song(n) = qrow(n, grid(columns: (auto, 1fr, auto, 1fr), gutter: 0.5em, align: bottom,
   [Song], blank(100%), [Artist], blank(100%)))
 // A prize next to each box letter.
-#let match(n, k: 6, ..opts) = qrow(n, ..opts, grid(columns: (auto, 1fr) * 3, column-gutter: 0.5em, row-gutter: 0.8em, align: bottom,
+#let match(n, k: 6) = qrow(n, grid(columns: (auto, 1fr) * 3, column-gutter: 0.5em, row-gutter: 0.8em, align: bottom,
   ..("A", "B", "C", "D", "E", "F").slice(0, k).map(l => (letter(l), blank(100%))).flatten()))
 #let score(max) = align(right, text(size: 10pt)[Round score: #box(width: 3em, stroke: (bottom: 0.6pt + ink)) / #max])
 #let team-box() = block(width: 100%, inset: 10pt, radius: 8pt, stroke: 1.2pt + pumpkin,

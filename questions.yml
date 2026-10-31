@@ -7,6 +7,8 @@
 # map:   R/maps.R draws assets/maps/<id>.png from it (silhouette / tradle / pins)
 # tiles: R/illustrate.R sends each `img` prompt to bananarama; `txt` and `op` are slide text
 # ts:    time-sensitive, re-check on the day
+# rounds: `pagebreak: true` starts a new answer-sheet page; `new_sheet: true` starts its picture
+#        handout on a new printed sheet (handouts.qmd)
 
 rounds:
 
@@ -293,7 +295,6 @@ rounds:
 
 # ---------------------------------------------------------------------------
 - id: music
-  pagebreak: true
   title: Music
   emoji: 🎵
   blurb: Song title and artist, one point each.
@@ -629,7 +630,7 @@ rounds:
 # of the picture, hidden on the answer slide. plot: shown under a question only.
 # points: when a question is worth more than 1.
 - id: year-2011
-  pagebreak: true
+  new_sheet: true
   title: Back to 2011
   emoji: ⏪
   blurb: Music, movies and TV from the year we turned 15

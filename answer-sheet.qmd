@@ -1,9 +1,7 @@
 ---
 title: "The Grandpas' Quiz"
 subtitle: "Jonas & Jonathan turn 60 · 31 October 2026"
-format:
-  spooky-quiz-typst:
-    papersize: a5
+format: spooky-quiz-typst
 execute:
   echo: false
 ---
