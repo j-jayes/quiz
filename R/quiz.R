@@ -118,10 +118,8 @@ question_md <- function(q, n, reveal) {
   notes <- if (q$type == "song") {
     fence(".notes", sprintf("%s - %s (%s). Start at %s.", q$title, q$artist, q$year, q$start))
   } else if (!is.null(q$notes)) fence(".notes", q$notes)
-  # Songs: the album cover, blurred behind the question and whole behind the answer.
-  bg <- if (q$type == "song") {
-    sprintf(' background-image="%s" background-size="%s"', art_path(q, blur = !reveal), if (reveal) "contain" else "cover")
-  }
+  # Songs: the whole album cover, blurred behind the question and sharp behind the answer.
+  bg <- if (q$type == "song") sprintf(' background-image="%s" background-size="contain"', art_path(q, blur = !reveal))
   paste(c(
     if (!reveal && !is.null(q$example)) example_md(q$example),
     sprintf("## {.q%s%s}", if (reveal) paste0(" .ans", if (q$type == "song") " .art") else "", bg %||% ""),

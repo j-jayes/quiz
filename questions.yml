@@ -9,6 +9,7 @@
 # ts:    time-sensitive, re-check on the day
 # parts: labelled blanks on the answer sheet, a point each (e.g. [Sport, Team, Name])
 # example: {img, answer}, a worked example on its own slide before the question
+# blur:  how hard R/songart.R blurs a song's cover (default 20); raise it if the cover spells out a name
 # rounds: `pagebreak: true` starts a new answer-sheet page; `new_sheet: true` starts its picture
 #        handout on a new printed sheet (handouts.qmd)
 
@@ -303,7 +304,7 @@ rounds:
   count: 10
   questions:
   # female / female-fronted
-  - {id: m01, use: true,  type: song, cat: female, title: Dancing On My Own, artist: Robyn, year: 2010, start: "0:08", spotify: 6aqNCrRA7vs7v6QvRpI50t}
+  - {id: m01, use: true,  type: song, cat: female, title: Dancing On My Own, artist: Robyn, year: 2010, start: "0:08", spotify: 6aqNCrRA7vs7v6QvRpI50t, blur: 36}
   - {id: m02, use: false, type: song, cat: female, title: Running Up That Hill, artist: Kate Bush, year: 1985, start: "1:00", spotify: 1PtQJZVZIdWIYdARpZRDFO}
   - {id: m03, use: true,  type: song, cat: female, title: Jolene, artist: Dolly Parton, year: 1973, start: "0:28", spotify: 2SpEHTbUuebeLkgs9QB7Ue}
   - {id: m04, use: true,  type: song, cat: female, title: Back To Black, artist: Amy Winehouse, year: 2006, start: "0:00", spotify: 30FURVTCpbKyykjSEQzGkH}
@@ -335,10 +336,10 @@ rounds:
   - {id: m34, use: false, type: song, cat: other, title: Thriller, artist: Michael Jackson, year: 1982, start: "0:25", spotify: 3S2R0EVwBSAVMd5UMgKTL0}
   - {id: m35, use: false, type: song, cat: other, title: Bohemian Rhapsody, artist: Queen, year: 1975, start: "2:40", spotify: 2JiDi0qAXsPwhPqA2qaKGt}
   - {id: m36, use: false, type: song, cat: other, title: Smells Like Teen Spirit, artist: Nirvana, year: 1991, start: "0:00", spotify: 4CeeEOM32jQcH3eN9Q2dGj}
-  - {id: m37, use: true,  type: song, cat: other, title: Levels, artist: Avicii, year: 2011, start: "0:00", spotify: 6Xe9wT5xeZETPwtaP2ynUz}
+  - {id: m37, use: true,  type: song, cat: other, title: Levels, artist: Avicii, year: 2011, start: "0:00", spotify: 6Xe9wT5xeZETPwtaP2ynUz, blur: 36}
   - {id: m38, use: false, type: song, cat: other, title: One More Time, artist: Daft Punk, year: 2000, start: "0:00", spotify: 0DiWol3AO6WpXZgp0goxAV}
   - {id: m39, use: false, type: song, cat: other, title: Hey Ya!, artist: OutKast, year: 2003, start: "0:00", spotify: 2PpruBYCo4H7WOBJ7Q2EwM}
-  - {id: m40, use: true,  type: song, cat: other, title: Lose Yourself, artist: Eminem, year: 2002, start: "0:00", spotify: 5Z01UMMf7V1o0MzF86s6WJ}
+  - {id: m40, use: true,  type: song, cat: other, title: Lose Yourself, artist: Eminem, year: 2002, start: "0:00", spotify: 5Z01UMMf7V1o0MzF86s6WJ, blur: 36}
   - {id: m41, use: false, type: song, cat: other, title: Blinding Lights, artist: The Weeknd, year: 2019, start: "0:00", spotify: 0VjIjW4GlUZAMYd2vXMi3b}
   - {id: m42, use: false, type: song, cat: other, title: "747", artist: Kent, year: 1996, start: "0:00", spotify: 1neOfnHiC6ZQU3Cyy5Nf0j}
   - {id: m43, use: false, type: song, cat: other, title: Crazy, artist: Gnarls Barkley, year: 2006, start: "0:00", spotify: 1vxw6aYJls2oq3gW0DujAo}
