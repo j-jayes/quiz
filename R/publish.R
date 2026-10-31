@@ -1,7 +1,8 @@
 # Copies the rendered deck to docs/ for GitHub Pages: docs/index.html, its quiz_files/
 # and only the assets it uses. quarto render quiz.qmd && Rscript R/publish.R
 html <- readLines("quiz.html", warn = FALSE, encoding = "UTF-8")
-used <- unique(unlist(regmatches(html, gregexpr("assets/[^\"' )]+", html))))
+# Local paths only: a quote or bracket before them (not e.g. Apple's .../itunes-assets/...).
+used <- unique(unlist(regmatches(html, gregexpr("(?<=[\"'(])assets/[^\"' )]+", html, perl = TRUE))))
 
 unlink("docs", recursive = TRUE)
 dir.create("docs")

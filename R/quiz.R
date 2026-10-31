@@ -95,10 +95,8 @@ example_md <- function(e) {
 
 question_md <- function(q, n, reveal) {
   label <- if (q$type == "song") "Song" else "Question"
-  # On a question slide, clicking 🎵 plays the track from `start` (spotify.html).
-  play <- if (!reveal && !is.null(q$spotify)) {
-    sprintf('.song .player data-track="%s" data-start="%s"', q$spotify, q$start %||% "0:00")
-  }
+  # On a question slide, clicking 🎵 plays the song's iTunes preview (player.html).
+  play <- if (!reveal && !is.null(q$preview)) sprintf('.song .player data-preview="%s"', q$preview)
   body <- switch(q$type,
     song = if (!reveal) fence(play %||% ".song", "🎵"), # the answer shows the cover instead
     rebus = c(rebus_md(q), if (!is.null(q$clue)) fence(".prompt", q$clue)),
@@ -116,7 +114,7 @@ question_md <- function(q, n, reveal) {
       options_md(q, reveal))
   )
   notes <- if (q$type == "song") {
-    fence(".notes", sprintf("%s - %s (%s). Start at %s.", q$title, q$artist, q$year, q$start))
+    fence(".notes", sprintf("%s - %s (%s).", q$title, q$artist, q$year))
   } else if (!is.null(q$notes)) fence(".notes", q$notes)
   # Songs: the whole album cover, blurred behind the question and sharp behind the answer.
   bg <- if (q$type == "song") sprintf(' background-image="%s" background-size="contain"', art_path(q, blur = !reveal))

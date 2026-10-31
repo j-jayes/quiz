@@ -284,7 +284,7 @@ $presentation-h2-font-size: 2.2em;
   border-radius: 14px;
   background: rgba($aubergine, 0.85);
 }
-// Click to play (spotify.html); it wobbles faster while the song plays.
+// Click to play (player.html); it wobbles faster while the song plays.
 .reveal .player { cursor: pointer; }
 .reveal .player.playing { animation-duration: 0.5s; }
 @keyframes wobble {

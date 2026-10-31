@@ -12,6 +12,7 @@ Rscript R/illustrate.R            # tie-break pictures via Gemini; only draws mi
 Rscript R/logos.R                 # logos round: assets/logos/<logo>.svg minus its `blank:` elements
 Rscript R/albums.R                # 2011 music round: album-cover grids from iTunes, prints each `cover:`
 Rscript R/songart.R               # each song's album cover from Spotify, sharp and blurred
+Rscript R/previews.R              # prints the iTunes preview for any song missing `preview:`
 quarto render quiz.qmd            # the deck -> quiz.html
 quarto render answer-sheet.qmd    # print 6 copies, double-sided -> answer-sheet.pdf
 quarto render handouts.qmd        # picture clues, print 6 copies double-sided -> handouts.pdf
@@ -19,12 +20,12 @@ quarto render review.qmd          # every question, used or not, each followed b
 Rscript R/publish.R               # after rendering quiz.qmd: docs/index.html + the assets it uses, for GitHub Pages
 ```
 
-- **Music:** click 🎵 on a song's slide to play it from `start`, click again to pause; changing slide
-  pauses it. It plays the `spotify:` track through a transparent Spotify embed, so nothing gives the
-  song away. Full tracks need the browser logged in to Spotify (otherwise 30-second previews), and
-  an internet connection. The speaker view (press `S`) shows each song, artist and start time.
+- **Music:** click 🎵 on a song's slide to play its official 30-second iTunes preview (`preview:`,
+  found by `Rscript R/previews.R`), click again to pause; changing slide stops it. It plays in the
+  page, so it needs internet but no login. The speaker view (press `S`) shows each song and artist.
   Behind each song's question is its album cover, blurred beyond recognition; the answer slide
-  shows it sharp (`assets/music/`, from Spotify's oEmbed for the same track).
+  shows it sharp (`assets/music/`, from Spotify's oEmbed for the same track). The `spotify:` ids
+  are kept for the playlists.
 - **Online:** GitHub Pages serves `docs/` from `main` at https://j-jayes.github.io/quiz/. The site is
   public even though the repo is private, answers included. To update it: render, `Rscript R/publish.R`,
   commit `docs/` and push; Pages rebuilds in a minute or two.

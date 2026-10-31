@@ -1,0 +1,19 @@
+<!-- Music: 🎵 on a question slide (.player, from R/quiz.R) plays the song's official
+     30-second iTunes preview (data-preview) in the page, so nothing leaves the slides and
+     nothing needs a login. Click again to pause; changing slide stops it. Needs internet. -->
+<script>
+(() => {
+  const audio = new Audio();
+  let current = null;
+  const mark = () => document.querySelectorAll('.player').forEach((el) =>
+    el.classList.toggle('playing', el === current && !audio.paused));
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('.player');
+    if (!el) return;
+    if (el !== current) { current = el; audio.src = el.dataset.preview; }
+    audio.paused ? audio.play() : audio.pause();
+  });
+  ['play', 'pause', 'ended'].forEach((ev) => audio.addEventListener(ev, mark));
+  Reveal.on('slidechanged', () => audio.pause());
+})();
+</script>

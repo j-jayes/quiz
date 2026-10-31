@@ -10,6 +10,7 @@
 # parts: labelled blanks on the answer sheet, a point each (e.g. [Sport, Team, Name])
 # example: {img, answer}, a worked example on its own slide before the question
 # blur:  how hard R/songart.R blurs a song's cover (default 20); raise it if the cover spells out a name
+# preview: the song's official 30-second iTunes preview, played in the slide (R/previews.R finds them)
 # rounds: `pagebreak: true` starts a new answer-sheet page; `new_sheet: true` starts its picture
 #        handout on a new printed sheet (handouts.qmd)
 
@@ -304,19 +305,19 @@ rounds:
   count: 10
   questions:
   # female / female-fronted
-  - {id: m01, use: true,  type: song, cat: female, title: Dancing On My Own, artist: Robyn, year: 2010, start: "0:08", spotify: 6aqNCrRA7vs7v6QvRpI50t, blur: 36}
+  - {id: m01, use: true,  type: song, cat: female, title: Dancing On My Own, artist: Robyn, year: 2010, start: "0:08", spotify: 6aqNCrRA7vs7v6QvRpI50t, blur: 36, preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/21/ce/87/21ce876a-2450-92a2-df3e-e3d1d03f83f7/mzaf_413662777693044748.plus.aac.p.m4a}
   - {id: m02, use: false, type: song, cat: female, title: Running Up That Hill, artist: Kate Bush, year: 1985, start: "1:00", spotify: 1PtQJZVZIdWIYdARpZRDFO}
-  - {id: m03, use: true,  type: song, cat: female, title: Jolene, artist: Dolly Parton, year: 1973, start: "0:28", spotify: 2SpEHTbUuebeLkgs9QB7Ue}
-  - {id: m04, use: true,  type: song, cat: female, title: Back To Black, artist: Amy Winehouse, year: 2006, start: "0:00", spotify: 30FURVTCpbKyykjSEQzGkH}
+  - {id: m03, use: true,  type: song, cat: female, title: Jolene, artist: Dolly Parton, year: 1973, start: "0:28", spotify: 2SpEHTbUuebeLkgs9QB7Ue, preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/76/7e/14/767e140a-83fb-6325-a857-0715dbd4a4ea/mzaf_18440128077612796318.plus.aac.p.m4a}
+  - {id: m04, use: true,  type: song, cat: female, title: Back To Black, artist: Amy Winehouse, year: 2006, start: "0:00", spotify: 30FURVTCpbKyykjSEQzGkH, preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/62/d6/ea62d613-e2fe-4ed1-d7f3-313c1efb820f/mzaf_17368790646103319453.plus.aac.p.m4a}
   - {id: m05, use: false, type: song, cat: female, title: Video Games, artist: Lana Del Rey, year: 2011, start: "0:10", spotify: 0fBSs3fRoh1yJcne77fdu9}
   - {id: m06, use: false, type: song, cat: female, title: I Will Always Love You, artist: Whitney Houston, year: 1992, start: "0:05", spotify: 4eHbdreAnSOrDDsFfc4Fpm}
   - {id: m07, use: false, type: song, cat: female, title: Toxic, artist: Britney Spears, year: 2003, start: "0:00", spotify: 6I9VzXrHxO9rA9A5euc8Ak}
   - {id: m08, use: false, type: song, cat: female, title: Fast Car, artist: Tracy Chapman, year: 1988, start: "0:00", spotify: 2M9ro2krNb7nr7HSprkEgo}
   - {id: m09, use: false, type: song, cat: female, title: Killing Me Softly, artist: Fugees, year: 1996, start: "1:05", spotify: 0EKow7JeCxHtweqQyVy5ko}
-  - {id: m10, use: true,  type: song, cat: female, title: The Winner Takes It All, artist: ABBA, year: 1980, start: "0:00", spotify: 3oEkrIfXfSh9zGnE7eBzSV}
+  - {id: m10, use: true,  type: song, cat: female, title: The Winner Takes It All, artist: ABBA, year: 1980, start: "0:00", spotify: 3oEkrIfXfSh9zGnE7eBzSV, preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/c2/5c/c5c25c08-6a9a-97ad-7039-df4917cf75eb/mzaf_6139688684729849765.plus.aac.p.m4a}
   - {id: m11, use: false, type: song, cat: female, title: Like A Prayer, artist: Madonna, year: 1989, start: "0:30", spotify: 2v7ywbUzCgcVohHaKUcacV}
   - {id: m12, use: false, type: song, cat: female, title: I Feel Love, artist: Donna Summer, year: 1977, start: "0:00", spotify: 1vCBk33l9HaWp5FOnhSGxk}
-  - {id: m13, use: true,  type: song, cat: female, title: Satan i gatan, artist: Veronica Maggio, year: 2011, start: "0:00", spotify: 3q8WojYJVZsGClFGFBYdTc}
+  - {id: m13, use: true,  type: song, cat: female, title: Satan i gatan, artist: Veronica Maggio, year: 2011, start: "0:00", spotify: 3q8WojYJVZsGClFGFBYdTc, preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/4e/ff/ba4eff7e-6460-a0cc-853f-c8d884be3955/mzaf_6184817092089547894.plus.aac.p.m4a}
   - {id: m14, use: false, type: song, cat: female, title: "thank u, next", artist: Ariana Grande, year: 2018, start: "0:00", spotify: 3e9HZxeyfWwjeyPAMmWSSQ}
   - {id: m15, use: false, type: song, cat: female, title: Wuthering Heights, artist: Kate Bush, year: 1978, start: "0:00", spotify: 5YSI1311X8t31PBjkBG4CZ}
   - {id: m16, use: false, type: song, cat: female, title: Halo, artist: Beyoncé, year: 2008, start: "0:00", spotify: 4JehYebiI9JE8sR8MisGVb}
@@ -330,16 +331,16 @@ rounds:
   - {id: m24, use: false, type: song, cat: female, title: Say My Name, artist: Destiny's Child, year: 1999, start: "0:00", spotify: 7H6ev70Weq6DdpZyyTmUXk}
   - {id: m25, use: false, type: song, cat: female, title: Total Eclipse Of The Heart, artist: Bonnie Tyler, year: 1983, start: "0:00", spotify: 7wuJGgpTNzbUyn26IOY6rj}
   # others
-  - {id: m31, use: true,  type: song, cat: other, title: Runaway, artist: Kanye West ft. Pusha T, year: 2010, start: "1:10", spotify: 3DK6m7It6Pw857FcQftMds}
+  - {id: m31, use: true,  type: song, cat: other, title: Runaway, artist: Kanye West ft. Pusha T, year: 2010, start: "1:10", spotify: 3DK6m7It6Pw857FcQftMds, preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/fb/f5/8efbf56f-d137-cc5d-6fd3-919547c6ca61/mzaf_17784119948124784639.plus.aac.p.m4a}
   - {id: m32, use: false, type: song, cat: other, title: Heartless, artist: Kanye West, year: 2008, start: "0:00", spotify: 4EWCNWgDS8707fNSZ1oaA5}
   - {id: m33, use: false, type: song, cat: other, title: Ultralight Beam, artist: Kanye West, year: 2016, start: "0:00", spotify: 1eQBEelI2NCy7AUTerX0KS}
   - {id: m34, use: false, type: song, cat: other, title: Thriller, artist: Michael Jackson, year: 1982, start: "0:25", spotify: 3S2R0EVwBSAVMd5UMgKTL0}
   - {id: m35, use: false, type: song, cat: other, title: Bohemian Rhapsody, artist: Queen, year: 1975, start: "2:40", spotify: 2JiDi0qAXsPwhPqA2qaKGt}
   - {id: m36, use: false, type: song, cat: other, title: Smells Like Teen Spirit, artist: Nirvana, year: 1991, start: "0:00", spotify: 4CeeEOM32jQcH3eN9Q2dGj}
-  - {id: m37, use: true,  type: song, cat: other, title: Levels, artist: Avicii, year: 2011, start: "0:00", spotify: 6Xe9wT5xeZETPwtaP2ynUz, blur: 36}
+  - {id: m37, use: true,  type: song, cat: other, title: Levels, artist: Avicii, year: 2011, start: "0:00", spotify: 6Xe9wT5xeZETPwtaP2ynUz, blur: 36, preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/dc/bd/66dcbd68-b557-bdfd-f2c2-a05491758783/mzaf_13654489760720011690.plus.aac.p.m4a}
   - {id: m38, use: false, type: song, cat: other, title: One More Time, artist: Daft Punk, year: 2000, start: "0:00", spotify: 0DiWol3AO6WpXZgp0goxAV}
   - {id: m39, use: false, type: song, cat: other, title: Hey Ya!, artist: OutKast, year: 2003, start: "0:00", spotify: 2PpruBYCo4H7WOBJ7Q2EwM}
-  - {id: m40, use: true,  type: song, cat: other, title: Lose Yourself, artist: Eminem, year: 2002, start: "0:00", spotify: 5Z01UMMf7V1o0MzF86s6WJ, blur: 36}
+  - {id: m40, use: true,  type: song, cat: other, title: Lose Yourself, artist: Eminem, year: 2002, start: "0:00", spotify: 5Z01UMMf7V1o0MzF86s6WJ, blur: 36, preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/5a/61/135a6154-8ca2-0523-1fa2-f4ac0ea9e1e7/mzaf_13242749689945681184.plus.aac.p.m4a}
   - {id: m41, use: false, type: song, cat: other, title: Blinding Lights, artist: The Weeknd, year: 2019, start: "0:00", spotify: 0VjIjW4GlUZAMYd2vXMi3b}
   - {id: m42, use: false, type: song, cat: other, title: "747", artist: Kent, year: 1996, start: "0:00", spotify: 1neOfnHiC6ZQU3Cyy5Nf0j}
   - {id: m43, use: false, type: song, cat: other, title: Crazy, artist: Gnarls Barkley, year: 2006, start: "0:00", spotify: 1vxw6aYJls2oq3gW0DujAo}
@@ -348,10 +349,10 @@ rounds:
   - {id: m46, use: false, type: song, cat: other, title: Billie Jean, artist: Michael Jackson, year: 1982, start: "0:00", spotify: 7J1uxwnxfQLu4APicE5Rnj}
   - {id: m47, use: false, type: song, cat: other, title: Seven Nation Army, artist: The White Stripes, year: 2003, start: "0:00", spotify: 3dPQuX8Gs42Y7b454ybpMR}
   - {id: m48, use: false, type: song, cat: other, title: Take On Me, artist: a-ha, year: 1985, start: "0:00", spotify: 2WfaOiMkCvy7F5fcp2zZ8L}
-  - {id: m49, use: true,  type: song, cat: other, title: Africa, artist: Toto, year: 1982, start: "0:00", spotify: 2374M0fQpWi3dLnB54qaLX}
+  - {id: m49, use: true,  type: song, cat: other, title: Africa, artist: Toto, year: 1982, start: "0:00", spotify: 2374M0fQpWi3dLnB54qaLX, preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/3d/07/bb3d07a3-b3af-2c99-5c9f-eb72796268c2/mzaf_11871467005041854011.plus.aac.p.m4a}
   - {id: m50, use: false, type: song, cat: other, title: Gårdakvarnar och skit, artist: Håkan Hellström, year: 2016, start: "0:00", spotify: 33DxDFhE06bRC5tdHkIxhj}
   - {id: m51, use: false, type: song, cat: other, title: Hurt, artist: Johnny Cash, year: 2002, start: "0:00", spotify: 28cnXtME493VX9NOw9cIUh}
-  - {id: m52, use: true,  type: song, cat: other, title: "Dang!", artist: Mac Miller ft. Anderson .Paak, year: 2016, start: "0:00", spotify: 5iUQMwxUPdJBFeGkePtM66}
+  - {id: m52, use: true,  type: song, cat: other, title: "Dang!", artist: Mac Miller ft. Anderson .Paak, year: 2016, start: "0:00", spotify: 5iUQMwxUPdJBFeGkePtM66, preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/cc/b0/aeccb0f2-a417-206a-867d-5405fb4e3db0/mzaf_15386661411963147627.plus.aac.p.m4a}
 
 # ---------------------------------------------------------------------------
 # The alternative music round. To swap it in: `use: true` here, `use: false` on
@@ -654,6 +655,9 @@ rounds:
     q: "🎵 A 2011 hit borrowed the tune of this 1989 hit. Name the 2011 song and who sang it · 2 points"
     points: 2
     spotify: 6xepovPqjvrkEw9Y5AMmTm
+    track: Lambada
+    track_artist: Kaoma
+    preview: https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7f/d6/ad/7fd6adfa-165c-44a8-a874-5fe16a12c4bf/mzaf_13809315958891795401.plus.aac.p.m4a
     start: "0:00"
     notes: Kaoma - Lambada (1989).
     answer: On the Floor · Jennifer Lopez (ft. Pitbull)

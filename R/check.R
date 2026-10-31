@@ -20,6 +20,7 @@ for (r in rounds) {
         q$id, "order answer must use A B C D once each")
     }
     if (q$type == "song") need(!is.null(q$title) && !is.null(q$artist), q$id, "song needs title and artist")
+    if (q$type == "song" && isTRUE(q$use)) need(!is.null(q$preview), q$id, "no `preview:` to play (Rscript R/previews.R)")
     if (q$type %in% c("rebus", "open")) need(!is.null(q$answer), q$id, "needs an answer")
     if (q$type == "rebus") need(length(q$tiles) > 0, q$id, "rebus needs tiles")
     if (q$type == "match") {
