@@ -15,3 +15,6 @@ Rplots.pdf
 # The Natural Earth download; R/maps.R only needs it to redraw the maps
 /data/
 handouts.pdf
+
+# GitHub Pages serves docs/ (R/publish.R), libraries included
+!/docs/quiz_files/

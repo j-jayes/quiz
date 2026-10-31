@@ -16,6 +16,7 @@ quarto render quiz.qmd            # the deck -> quiz.html
 quarto render answer-sheet.qmd    # print 6 copies, double-sided -> answer-sheet.pdf
 quarto render handouts.qmd        # picture clues, print 6 copies double-sided -> handouts.pdf
 quarto render review.qmd          # every question, used or not, each followed by its answer -> review.html
+Rscript R/publish.R               # after rendering quiz.qmd: docs/index.html + the assets it uses, for GitHub Pages
 ```
 
 - **Music:** click 🎵 on a song's slide to play it from `start`, click again to pause; changing slide
@@ -24,6 +25,9 @@ quarto render review.qmd          # every question, used or not, each followed b
   an internet connection. The speaker view (press `S`) shows each song, artist and start time.
   Behind each song's question is its album cover, blurred beyond recognition; the answer slide
   shows it sharp (`assets/music/`, from Spotify's oEmbed for the same track).
+- **Online:** GitHub Pages serves `docs/` from `main` at https://j-jayes.github.io/quiz/. The site is
+  public even though the repo is private, answers included. To update it: render, `Rscript R/publish.R`,
+  commit `docs/` and push; Pages rebuilds in a minute or two.
 - **Rounds:** Geography, Music, Back to 2011 and History & Sport, ten questions each; the one tie-break
   is in an appendix after the winner slide. Rounds with `use: false` (The Music of 2011, Say What
   You See, Lost for Words, Halloween) are spare banks to swap from; they needn't be full.
