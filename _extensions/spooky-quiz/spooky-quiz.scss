@@ -271,6 +271,19 @@ $presentation-h2-font-size: 2.2em;
   line-height: 1.1;
   animation: wobble 2.2s ease-in-out infinite;
 }
+// The worked example before a picture round (example_md in R/quiz.R).
+.reveal .example .qimg img { height: 440px; max-height: none; border-radius: 14px; }
+.reveal .example .answer p { color: $bone; } // not the round cards' dark text
+
+// Song answers sit on the album cover (R/quiz.R), so they get a dark panel.
+.reveal .art .qnum,
+.reveal .art .answer {
+  display: table; // shrink to fit, but still one under the other
+  margin: 0.3em auto;
+  padding: 0.1em 0.5em;
+  border-radius: 14px;
+  background: rgba($aubergine, 0.85);
+}
 // Click to play (spotify.html); it wobbles faster while the song plays.
 .reveal .player { cursor: pointer; }
 .reveal .player.playing { animation-duration: 0.5s; }

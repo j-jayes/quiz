@@ -16,6 +16,8 @@ read_rounds <- function(path = "questions.yml", used_only = TRUE) {
 }
 
 map_path <- function(q) if (!is.null(q$map)) sprintf("assets/maps/%s.png", q$id)
+# R/songart.R writes each song's album art and a blurred copy for its question slide.
+art_path <- function(q, blur = FALSE) if (q$type == "song") sprintf("assets/music/%s%s.jpg", q$id, if (blur) "-blur" else "")
 # bananarama writes name-1.png, name-2.png; `pick: 2` on a tile chooses the other one.
 tile_path <- function(t) sprintf("assets/illustrations/rebus/%s-%s.png", t$img, t$pick %||% 1)
 # Real photos for Say What You See, square-cropped to 600px.
@@ -81,6 +83,16 @@ answer_md <- function(q) {
   c(if (!is.null(txt)) fence(".answer", txt), if (!is.null(q$fact)) fence(".fact", q$fact))
 }
 
+# A worked example on its own, differently coloured slide (`example:` on a question).
+example_md <- function(e) {
+  paste(c('## How it works 🕵️ {.round .example background-color="#1B9E77"}',
+    "Three points a picture: the sport, the team and the name. For example:",
+    fence(".qimg", sprintf("![](%s)", e$img)),
+    fence(".answer", e$answer)), collapse = "
+
+")
+}
+
 question_md <- function(q, n, reveal) {
   label <- if (q$type == "song") "Song" else "Question"
   # On a question slide, clicking 🎵 plays the track from `start` (spotify.html).
@@ -88,7 +100,7 @@ question_md <- function(q, n, reveal) {
     sprintf('.song .player data-track="%s" data-start="%s"', q$spotify, q$start %||% "0:00")
   }
   body <- switch(q$type,
-    song = fence(play %||% ".song", "🎵"),
+    song = if (!reveal) fence(play %||% ".song", "🎵"), # the answer shows the cover instead
     rebus = c(rebus_md(q), if (!is.null(q$clue)) fence(".prompt", q$clue)),
     open = c(fence(".prompt", q$q),
       # The answer slide shows the logo with its words back.
@@ -106,8 +118,13 @@ question_md <- function(q, n, reveal) {
   notes <- if (q$type == "song") {
     fence(".notes", sprintf("%s - %s (%s). Start at %s.", q$title, q$artist, q$year, q$start))
   } else if (!is.null(q$notes)) fence(".notes", q$notes)
+  # Songs: the album cover, blurred behind the question and whole behind the answer.
+  bg <- if (q$type == "song") {
+    sprintf(' background-image="%s" background-size="%s"', art_path(q, blur = !reveal), if (reveal) "contain" else "cover")
+  }
   paste(c(
-    sprintf("## {.q%s}", if (reveal) " .ans" else ""),
+    if (!reveal && !is.null(q$example)) example_md(q$example),
+    sprintf("## {.q%s%s}", if (reveal) paste0(" .ans", if (q$type == "song") " .art") else "", bg %||% ""),
     fence(".qnum", paste(label, n)),
     body,
     if (reveal) answer_md(q),
@@ -181,6 +198,7 @@ handout_pic <- function(q) {
 }
 
 sheet_row <- function(q, n) {
+  if (!is.null(q$parts)) return(sprintf("#parts(%d, (%s))", n, paste(sprintf('"%s"', q$parts), collapse = ", ")))
   switch(q$type,
     mc = sprintf("#mc(%d, k: %d)", n, length(q$options)),
     order = sprintf("#order(%d)", n),
@@ -226,7 +244,9 @@ handouts <- function(rounds = read_rounds()) {
     out <- c(out,
       if (length(out)) typst(sprintf("#pagebreak(%s)", if (isTRUE(r$new_sheet)) 'to: "odd"' else "")),
       sprintf("# Round %d · %s %s", i, r$title, r$emoji),
-      typst(sprintf("#handout(%s)", paste(sprintf("(%d, %s)", n, unlist(pics[n])), collapse = ", "))))
+      # Matching boxes (the Nobels) take the whole width.
+      typst(sprintf("#handout(%s)", paste(sprintf("(%d, %s, %s)", n, unlist(pics[n]),
+        tolower(vapply(r$questions[n], function(q) q$type == "match", NA))), collapse = ", "))))
   }
   cat(paste(out, collapse = "\n\n"), "\n")
 }

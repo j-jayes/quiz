@@ -11,6 +11,7 @@ Rscript R/maps.R                  # silhouettes, Tradle bars, pin maps (needs da
 Rscript R/illustrate.R            # tie-break pictures via Gemini; only draws missing ones (~$0.07 each)
 Rscript R/logos.R                 # logos round: assets/logos/<logo>.svg minus its `blank:` elements
 Rscript R/albums.R                # 2011 music round: album-cover grids from iTunes, prints each `cover:`
+Rscript R/songart.R               # each song's album cover from Spotify, sharp and blurred
 quarto render quiz.qmd            # the deck -> quiz.html
 quarto render answer-sheet.qmd    # print 6 copies, double-sided -> answer-sheet.pdf
 quarto render handouts.qmd        # picture clues, print 6 copies double-sided -> handouts.pdf
@@ -21,6 +22,8 @@ quarto render review.qmd          # every question, used or not, each followed b
   pauses it. It plays the `spotify:` track through a transparent Spotify embed, so nothing gives the
   song away. Full tracks need the browser logged in to Spotify (otherwise 30-second previews), and
   an internet connection. The speaker view (press `S`) shows each song, artist and start time.
+  Behind each song's question is its album cover, blurred beyond recognition; the answer slide
+  shows it sharp (`assets/music/`, from Spotify's oEmbed for the same track).
 - **Rounds:** Geography, Music, Back to 2011 and History & Sport, ten questions each; the one tie-break
   is in an appendix after the winner slide. Rounds with `use: false` (The Music of 2011, Say What
   You See, Lost for Words, Halloween) are spare banks to swap from; they needn't be full.
@@ -38,6 +41,10 @@ quarto render review.qmd          # every question, used or not, each followed b
   Each question's `blank:` lists XPaths (no namespaces, e.g. `(//path)[3]`) of the lettering to delete.
 - **Posters:** `img:` shows a picture; `cover:` boxes (`[left, top, width, height]` in % of the picture)
   hide the title and names until the answer slide. Posters are from impawards.com (`<name>_xlg.jpg`).
+- **Who's this? (sport):** `parts:` gives a question labelled answer blanks (Sport, Team, Name);
+  `example:` puts a worked example on its own teal slide first. Photos from Wikimedia Commons:
+  Isabella Wranå by FISU (CC BY 3.0), Temba Bavuma by Michael Sherman (CC BY 3.0, the sign
+  behind him is covered), Kai Havertz by Bryan Berlin / WikiPortraits (CC BY-SA 4.0).
 - **Map data:** `curl -L https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson -o data/ne_50m_admin_0_countries.geojson`
 - **On the day**, re-check every question marked `ts: true` (time-sensitive). The SA v Australia
   Test at Newlands ends on the 31st.

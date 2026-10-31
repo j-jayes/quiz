@@ -35,7 +35,7 @@ for (r in rounds) {
   # A spare round (`use: false`) is a bank to swap from, so it needn't be full.
   if (!isTRUE(r$tiebreak) && !isFALSE(r$use)) need(length(used) == r$count, r$id, sprintf("%d in use, want %d", length(used), r$count))
   for (q in used) {
-    files <- c(map_path(q), logo_path(q), logo_path(q, blank = FALSE), q$img,
+    files <- c(map_path(q), logo_path(q), logo_path(q, blank = FALSE), q$img, q$example$img, art_path(q), art_path(q, blur = TRUE),
       unlist(lapply(q$tiles, function(t) if (!is.null(t$photo)) photo_path(t) else if (!is.null(t$img)) tile_path(t))),
       unlist(lapply(q$groups, function(g) lapply(g$people, function(p) c(p$img, p$flag)))),
       regmatches(unlist(q$options), regexpr("assets/[^)]+", unlist(q$options))))

@@ -7,6 +7,8 @@
 # map:   R/maps.R draws assets/maps/<id>.png from it (silhouette / tradle / pins)
 # tiles: R/illustrate.R sends each `img` prompt to bananarama; `txt` and `op` are slide text
 # ts:    time-sensitive, re-check on the day
+# parts: labelled blanks on the answer sheet, a point each (e.g. [Sport, Team, Name])
+# example: {img, answer}, a worked example on its own slide before the question
 # rounds: `pagebreak: true` starts a new answer-sheet page; `new_sheet: true` starts its picture
 #        handout on a new printed sheet (handouts.qmd)
 
@@ -657,12 +659,15 @@ rounds:
   - id: y09
     use: true
     type: open
-    q: Kanye's albums up to 2013. Name the one from 2011 (he had help).
+    q: Kanye's albums, solo and with others. Name the one from 2011 (he had help).
     img: assets/albums/y09.png
-    cover: [[38.3, 51.9, 23.4, 39.7]]
+    cover: [[84.5, 0, 15.5, 26.1]]
     albums: [{year: 2004, itunes: 1437467864}, {year: 2005, itunes: 1440763821}, {year: 2007, itunes: 1451901307},
       {year: 2008, itunes: 1450527763}, {year: 2010, itunes: 1440742903}, {year: 2011, itunes: 1442227821},
-      {year: 2013, itunes: 1440873068}]
+      {year: 2013, itunes: 1440873068}, {year: 2016, itunes: 1443063578}, {year: 2018, itunes: 1441456689},
+      {year: 2018, itunes: 1396710872}, {year: 2019, itunes: 1484936940}, {year: 2021, itunes: 1587795158},
+      {year: 2022, itunes: 1818888557}, {year: 2024, itunes: 1760997037}, {year: 2024, itunes: 1761882317},
+      {year: 2026, itunes: 1888707282}]
     answer: Watch the Throne (with Jay-Z)
   - id: y11
     use: true
@@ -953,7 +958,7 @@ rounds:
     answer: C
     fact: Ten goals, and now the World Cup's all-time top scorer.
   - id: h25
-    use: true
+    use: false
     type: mc
     ts: true
     q: What was the score in the 2026 World Cup third-place match, England v France?
@@ -984,7 +989,7 @@ rounds:
     answer: C
     fact: 1-0 to Canada, Stephen Eustáquio in the 92nd minute. Thapelo Maseko's winner against South Korea got Bafana Bafana there.
   - id: h29
-    use: true
+    use: false
     type: mc
     q: In 2026, which country became the first to host the men's World Cup three times?
     options: [Mexico, Italy, Brazil, USA]
@@ -1124,6 +1129,24 @@ rounds:
     options: [Buenos Aires, Twickenham, Loftus Versfeld, Durban]
     answer: B
     fact: 29-27, in Argentina's "home" game.
+  - id: h50
+    use: true
+    type: open
+    q: "Who's this? Their sport, their team and their name · 3 points"
+    img: assets/sport/wrana.jpg
+    points: 3
+    parts: [Sport, Team, Name]
+    answer: Curling · Sweden · Isabella Wranå
+    example: {img: assets/sport/havertz.jpg, answer: Football · Germany · Kai Havertz}
+  - id: h51
+    use: true
+    type: open
+    q: "Who's this? Their sport, their team and their name · 3 points"
+    img: assets/sport/bavuma.jpg
+    cover: [[59, 13, 41, 21]] # his name on the sign behind him
+    points: 3
+    parts: [Sport, Team, Name]
+    answer: Cricket · South Africa · Temba Bavuma
   - id: h48
     use: true
     type: mc

@@ -35,10 +35,11 @@
   align(center + horizon, l))
 #let qrow(n, body) = block(below: 0.6em, grid(columns: (2.4em, 1fr), align: horizon + left, qn(n), body))
 
-// Picture handouts (handouts.qmd): each round's picture clues, numbered, two to a row
-// (a lone one, like the Nobel boxes, gets the whole width).
-#let handout(..cells) = grid(columns: if cells.pos().len() == 1 { 1 } else { (1fr, 1fr) }, column-gutter: 0.5cm, row-gutter: 0.5cm,
-  ..cells.pos().map(((n, p)) => grid(columns: (2.4em, 1fr), align: top + left, qn(n), p)))
+// Picture handouts (handouts.qmd): each round's picture clues, numbered, two to a row;
+// `wide` ones (the Nobel boxes) take the whole row.
+#let handout(..cells) = grid(columns: (1fr, 1fr), column-gutter: 0.5cm, row-gutter: 0.5cm,
+  ..cells.pos().map(((n, p, wide)) => grid.cell(colspan: if wide { 2 } else { 1 },
+    grid(columns: (2.4em, 1fr), align: top + left, qn(n), p))))
 // A picture scaled to fit w x h. `covers` ([left, top, width, height] in %) hide names
 // as on the slides; `dark` backs pictures drawn in light ink for the slides.
 #let pic(path, covers: (), dark: false, w: 7.4cm, h: 4.8cm) = context {
@@ -72,6 +73,9 @@
 #let open(n, lines: 1) = qrow(n, stack(..range(lines).map(_ => box(height: 2.2em, align(bottom, blank(100%))))))
 #let song(n) = qrow(n, grid(columns: (auto, 1fr, auto, 1fr), gutter: 0.5em, align: bottom,
   [Song], blank(100%), [Artist], blank(100%)))
+// Labelled blanks, a point each: Sport ___ Team ___ Name ___.
+#let parts(n, labels) = qrow(n, grid(columns: (auto, 1fr) * labels.len(), gutter: 0.5em, align: bottom,
+  ..labels.map(l => ([#l], blank(100%))).flatten()))
 // A prize next to each box letter.
 #let match(n, k: 6) = qrow(n, grid(columns: (auto, 1fr) * 3, column-gutter: 0.5em, row-gutter: 0.8em, align: bottom,
   ..("A", "B", "C", "D", "E", "F").slice(0, k).map(l => (letter(l), blank(100%))).flatten()))
