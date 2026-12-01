@@ -27,7 +27,7 @@ Rscript R/publish.R               # after rendering quiz.qmd: docs/index.html + 
   shows it sharp (`assets/music/`, from Spotify's oEmbed for the same track). The `spotify:` ids
   are kept for the playlists.
 - **Online:** GitHub Pages serves `docs/` from `main` at https://j-jayes.github.io/quiz/. The site is
-  public even though the repo is private, answers included. To update it: render, `Rscript R/publish.R`,
+  public, answers included. To update it: render, `Rscript R/publish.R`,
   commit `docs/` and push; Pages rebuilds in a minute or two.
 - **Rounds:** Geography, Music, Back to 2011 and History & Sport, ten questions each; the one tie-break
   is in an appendix after the winner slide. Rounds with `use: false` (The Music of 2011, Say What
